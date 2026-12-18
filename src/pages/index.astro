@@ -14,6 +14,7 @@ import BubbleGraph from '@/components/custom/BubbleGraph.astro';
 
 import DevMainProjects from '@/components/section_dev/MainProjectsContainer/index.astro'
 import DevOtherProjects from '@/components/section_dev/OtherProjectsContainer/index.astro'
+import FeaturedProjects from '@/components/section_dev/FeaturedProjects/index.astro'
 
 import MusicVideoPlayer from "@/components/section_music/MusicVideoPlayer/index.astro"
 import Models3DContainer from "@/components/section_model3d/Models3DContainer/index.astro"
@@ -84,7 +85,7 @@ const sortedPosts: PostData[] = Object.values(blogModules)
   <Division width_val={0} height_val={25} />
 
   <section class="section-class">
-    Lo mejor que he hecho, una parte con una descripcion bien descripcionista, y otra un carrusell simple donde muestran los proyectos, con boton de ver todos los proyectos y ver más en el carrusel para el proyecto especifico
+    <FeaturedProjects />
   </section>
   
   <div id="skills"></div>

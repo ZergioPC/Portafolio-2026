@@ -1,0 +1,23 @@
+﻿[
+  {
+    "id": "proyecto-1",
+    "title": "Proyecto Destacado 1",
+    "description": "Una breve descripción de este proyecto. Aquí va un resumen corto de qué hace y con qué se construyó.",
+    "image": "https://placehold.co/960x540/1a1030/b3aaff?text=Proyecto+1",
+    "url": "#"
+  },
+  {
+    "id": "proyecto-2",
+    "title": "Proyecto Destacado 2",
+    "description": "Otra descripción breve para mostrar el carrusel. Reemplaza este texto con la info real del proyecto.",
+    "image": "https://placehold.co/960x540/102030/b3aaff?text=Proyecto+2",
+    "url": "#"
+  },
+  {
+    "id": "proyecto-3",
+    "title": "Proyecto Destacado 3",
+    "description": "Tercer proyecto de ejemplo. Cambia la imagen y el enlace cuando tengas el contenido listo.",
+    "image": "https://placehold.co/960x540/201020/b3aaff?text=Proyecto+3",
+    "url": "#"
+  }
+]
