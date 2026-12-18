@@ -26,6 +26,7 @@ import Division from '@/components/utils/Division.astro';
 import SkillsSection from '@/components/section_skills/SkillsSection.astro';
 import SeeMore from '@/components/custom/SeeMore.astro';
 import AboutSection from '@/components/AboutSection.astro';
+import ContactSection from '@/components/ContactSection.astro';
 
 interface BlogFrontmatter {
   titulo: string
@@ -45,23 +46,23 @@ interface PostData {
   fecha: string
 }
 
-const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+// const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
-const blogModules = import.meta.glob<BlogModule>('./blog/*.md', { eager: true });
+// const blogModules = import.meta.glob<BlogModule>('./blog/*.md', { eager: true });
 
-const sortedPosts: PostData[] = Object.values(blogModules)
-  .map((p: BlogModule) => ({
-    url: p.url,
-    titulo: p.frontmatter.titulo,
-    imagen: BASE + p.frontmatter.imagen,
-    fecha: p.frontmatter.fecha,
-  }))
-  .sort((a, b) => {
-    const [aD, aM, aY] = a.fecha.split('/');
-    const [bD, bM, bY] = b.fecha.split('/');
-    return new Date(bY, bM - 1, bD) - new Date(aY, aM - 1, aD);
-  })
-  .slice(0, 3);
+// const sortedPosts: PostData[] = Object.values(blogModules)
+//   .map((p: BlogModule) => ({
+//     url: p.url,
+//     titulo: p.frontmatter.titulo,
+//     imagen: BASE + p.frontmatter.imagen,
+//     fecha: p.frontmatter.fecha,
+//   }))
+//   .sort((a, b) => {
+//     const [aD, aM, aY] = a.fecha.split('/');
+//     const [bD, bM, bY] = b.fecha.split('/');
+//     return new Date(bY, bM - 1, bD) - new Date(aY, aM - 1, aD);
+//   })
+//   .slice(0, 3);
 ---
 
 <Layout titulo='Sergio Palacios'>
@@ -98,60 +99,13 @@ const sortedPosts: PostData[] = Object.values(blogModules)
   <section class="section-class">
     <AboutSection />
   </section>
+
+  <Division width_val={0} height_val={100} />
   
-  <Division width_val={0} height_val={100} />
-  <h2 style="text-align: center;">Proyectos en Redes</h2>
-  <Division width_val={0} height_val={25} />
-  <section class="section-class">
-    <SocialMediaGallery />
-  </section>
-
+  <!--<div id="blog"></div>
   <Division width_val={0} height_val={100} />
 
-  
-  <div id="musica"></div>
-  <Division width_val={0} height_val={100} />
-
-  <section class="section-class">
-    <Container
-      border_radius = {20},
-      padding_value = {30},
-    >
-      <TitleSection
-        titulo="Producción Musical"
-      >
-        <SeeMore url='https://www.youtube.com/@ZedrickMusic/videos'/>
-        <p>Lo que inicia como un Hobbie desde 2017 hoy se ha convertido en una de mis fortalezas en la <strong>Multimedia.</strong> Cuento con experiencia en <strong>DAWs</strong> como <a href="https://www.image-line.com/">Fl Studio</a> y <a href="https://www.reaper.fm/">Reaper</a>, conocimientos en teoría músical y sobretodo una gran pasión por la música.</p>
-      </TitleSection>
-    </Container>
-  </section>
-  
-  <Division width_val={0} height_val={50} />
-
-  <section class="section-class">
-    <MusicVideoPlayer />
-  </section>
-
-  <style>
-    .aux-title-seemore {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      gap: 15px;
-    }
-
-    @media (max-width: 640px) {
-      .aux-title-seemore {
-        flex-direction: column;
-        align-items: center;
-      } 
-    }
-  </style>
-
-  <div id="blog"></div>
-  <Division width_val={0} height_val={100} />
-
-  <section class="section-class">
+   <section class="section-class">
     <Container border_radius={20} padding_value={30}>
       <div class="aux-title-seemore">
         <h2 style="text-align: center;">Blog</h2>
@@ -161,7 +115,19 @@ const sortedPosts: PostData[] = Object.values(blogModules)
       <Division width_val={0} height_val={25} />
       <BlogPostsContainer posts={sortedPosts} />
     </Container>
+  </section> -->
+
+  <div id="contacto"></div>
+  <Division width_val={0} height_val={100} />
+
+  <h2 style="text-align: center;">Contacto y Redes</h2>
+  <Division width_val={0} height_val={25} />
+
+  <section class="section-class">
+    <ContactSection />
   </section>
+
+  <Division width_val={0} height_val={100} />
 
   <Footer />
 </Layout>

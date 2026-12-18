@@ -1,0 +1,54 @@
+{
+  "contact": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "label": "linkedin.com/in/tu-usuario",
+      "url": "https://www.linkedin.com/in/tu-usuario"
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "label": "+57 000 000 0000",
+      "url": "https://wa.me/570000000000"
+    },
+    {
+      "id": "email",
+      "name": "Correo",
+      "label": "tucorreo@ejemplo.com",
+      "url": "mailto:tucorreo@ejemplo.com"
+    }
+  ],
+  "socials": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/tu-usuario"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/tu-usuario"
+    },
+    {
+      "id": "itchio",
+      "name": "itch.io",
+      "url": "https://tu-usuario.itch.io"
+    },
+    {
+      "id": "youtube",
+      "name": "@CrafterAnimation",
+      "url": "https://www.youtube.com/@CrafterAnimation"
+    },
+    {
+      "id": "youtube",
+      "name": "@LeyendasdeBronce",
+      "url": "https://www.youtube.com/@LeyendasdeBronce"
+    },
+    {
+      "id": "youtube",
+      "name": "@ZedrickMusic",
+      "url": "https://www.youtube.com/@ZedrickMusic"
+    }
+  ]
+}
