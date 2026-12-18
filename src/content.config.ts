@@ -4,8 +4,8 @@ import { z } from 'astro/zod';
 
 const projects = defineCollection({
   loader: glob({
-    base: './src/content/projects',
-    pattern: '**/*.mdx',
+    base: './src/pages/proyectos',
+    pattern: '*.mdx',
   }),
   schema: z.object({
     titulo: z.string().trim().min(1),
