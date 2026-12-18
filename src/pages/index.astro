@@ -67,8 +67,29 @@ const sortedPosts: PostData[] = Object.values(blogModules)
 
   <Hero id="inicio" />
 
+  <div id="about"></div>
+  <Division width_val={0} height_val={100} />
+  
+  <h2 style="text-align: center;">Quien Soy</h2>
+  <Division width_val={0} height_val={25} />
+
+  <section class="section-class">
+    Aqui quien soy y poner una foto mia
+  </section>
+
+  <div id="proyects"></div>
+  <Division width_val={0} height_val={100} />
+  
+  <h2 style="text-align: center;">Proyectos Destacados</h2>
+  <Division width_val={0} height_val={25} />
+
+  <section class="section-class">
+    Lo mejor que he hecho, una parte con una descripcion bien descripcionista, y otra un carrusell simple donde muestran los proyectos, con boton de ver todos los proyectos y ver más en el carrusel para el proyecto especifico
+  </section>
+  
   <div id="skills"></div>
   <Division width_val={0} height_val={100} />
+
   <h2 style="text-align: center;">Skills</h2>
   <Division width_val={0} height_val={25} />
 
@@ -86,20 +107,7 @@ const sortedPosts: PostData[] = Object.values(blogModules)
 
   <Division width_val={0} height_val={100} />
 
-  <section>
-    <h3 style="text-align: center;">Proyectos Principales</h2>
-    <Division width_val={0} height_val={25} />
-    <DevMainProjects />
-  </section>
-
-  <Division width_val={0} height_val={100} />
-
-  <section>
-    <h3 style="text-align: center;">Otros Proyectos</h3>
-    <Division width_val={0} height_val={25} />
-    <DevOtherProjects />
-  </section>
-
+  
   <div id="musica"></div>
   <Division width_val={0} height_val={100} />
 
@@ -123,37 +131,6 @@ const sortedPosts: PostData[] = Object.values(blogModules)
     <MusicVideoPlayer />
   </section>
 
-  <Division width_val={0} height_val={100} />
-
-  <section id="animacion">
-    <VideoFaderGallery
-      videos={["crc3zlX2z3E", "KGOT1JO_v28", "fzZx6tQ_jLc"]}
-      text="Animación 3D"
-      subtext="Mi mayor sueño ha sido ser animador, darle vida a historias a travez del 3d es una de mis cosas favoritas."
-    />
-  </section>
-
-  <Division width_val={0} height_val={100} />
-
-  <section class="section-class">
-    <Container border_radius={20} padding_value={30}>
-      <TitleSection titulo="">
-        <SeeMore url='https://www.youtube.com/@CrafterAnimation/videos'/>
-        <p>La animación 3D es una de mis pasiones más grandes. He trabajado con <strong>Blender</strong>, <strong>Maya</strong> y <strong>After Effects</strong> en proyectos que van desde modelado low-poly hasta animación de personajes. Mi objetivo es contar historias a través del arte digital, combinando técnicas tradicionales con tecnología moderna para crear piezas visuales únicas.</p>
-      </TitleSection>
-    </Container>
-  </section>
-
-  <Division width_val={0} height_val={100} />
-
-  <section>
-    <div class="aux-title-seemore">
-      <h3 style="text-align: center;">Modelos 3D</h3>
-      <SeeMore url='https://sketchfab.com/zergiopc'/>
-    </div>
-    <Division width_val={0} height_val={25} />
-    <Models3DContainer />
-  </section>
   <style>
     .aux-title-seemore {
       display: flex;
