@@ -49,7 +49,7 @@ Se busca crear un aplicativo para organizar un horario para matricular, disponib
 
 Se comienza diseñando el esquema y el sistema principal de la aplicación así como su diseño responsive, sin considerar el apartado visual y priorizando primero la experiencia de uso de la app.
 
-<ProjectGrid columns={2}>
+<ProjectGrid columns={2} gap={14} maxItemHeight={200} minItemHeight={200}>
   <ProjectMedia
     src={maqueta_pc.src}
     alt="Screenshot del prototipo en versión escritorio"
@@ -87,6 +87,7 @@ Finalmente me decidí por una estética de Neobrutalismo, con tonos contrastados
   ]}
   interval={2000}
   label="Galería automática de imágenes"
+  fit="contain"
 />
 
 Por ultimo, quise agregar un poco de branding a la aplicación, por lo que diseñé un logotipo sencillo, este fue construido a partir de la letra H de horario, siguiendo un grid base cuadriculado 8x8 junto con otro grid de lineas inclinadas en 22.5 grados ¿Por qué esa angulación? Para que sus intersecciones coincidieran con las lineas de la cuadricula.

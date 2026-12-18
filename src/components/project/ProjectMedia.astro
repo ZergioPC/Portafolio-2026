@@ -95,15 +95,20 @@ const posterSrc = resolveAssetUrl(poster);
     display: flex;
     flex-direction: column;
     gap: 8px;
-    width: 100%;
+    width: var(--project-media-width, 100%);
+    height: var(--project-media-height, auto);
+    min-height: 0;
     margin: 0;
   }
 
   .project-media-element {
     display: block;
-    width: 100%;
-    max-height: 68vh;
-    object-fit: contain;
+    width: var(--project-media-element-width, 100%);
+    height: var(--project-media-element-height, auto);
+    flex: var(--project-media-flex, 0 0 auto);
+    min-height: 0;
+    max-height: var(--project-media-max-height, 68vh);
+    object-fit: var(--project-media-fit, contain);
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(0, 0, 0, 0.28);
@@ -117,6 +122,9 @@ const posterSrc = resolveAssetUrl(poster);
   .project-media-frame {
     position: relative;
     width: 100%;
+    flex: var(--project-media-flex, 0 0 auto);
+    min-height: 0;
+    max-height: var(--project-media-max-height, none);
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 14px;
