@@ -47,7 +47,7 @@ interface PostData {
   fecha: string
 }
 
-// const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
 // const blogModules = import.meta.glob<BlogModule>('./blog/*.md', { eager: true });
 
@@ -77,7 +77,7 @@ interface PostData {
   <Division width_val={0} height_val={50} />
 
   <section class="section-class">
-    <FeaturedProjects />
+    <FeaturedProjects allProjectsUrl={BASE + '/proyectos'} />
   </section>
   
   <div id="skills"></div>

@@ -1,0 +1,50 @@
+---
+interface Props {
+  /** Color o gradiente de fondo para la franja. */
+  background?: string;
+}
+
+const { background } = Astro.props;
+---
+
+<div
+  class="project-fullbleed"
+  style={background ? `--project-fullbleed-bg: ${background};` : undefined}
+>
+  <div class="project-fullbleed-inner">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .project-fullbleed {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding: clamp(20px, 4vw, 52px) 0;
+    box-sizing: border-box;
+    background: var(
+      --project-fullbleed-bg,
+      linear-gradient(135deg, rgba(15, 6, 24, 0.96), rgba(49, 33, 56, 0.96))
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .project-fullbleed-inner {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 44px);
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 640px) {
+    .project-fullbleed {
+      padding: 18px 0;
+    }
+  }
+</style>

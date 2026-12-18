@@ -1,0 +1,43 @@
+---
+interface Props {
+  columns?: number;
+  gap?: number;
+}
+
+const { columns = 2, gap = 18 } = Astro.props;
+const desktopColumns = Math.max(1, Math.min(4, columns));
+const tabletColumns = Math.min(2, desktopColumns);
+---
+
+<div
+  class="project-grid"
+  style={`--project-grid-columns: ${desktopColumns}; --project-grid-columns-tablet: ${tabletColumns}; --project-grid-gap: ${gap}px;`}
+>
+  <slot />
+</div>
+
+<style>
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--project-grid-columns, 2), minmax(0, 1fr));
+    gap: var(--project-grid-gap, 18px);
+    align-items: start;
+    width: 100%;
+  }
+
+  .project-grid > :global(*) {
+    min-width: 0;
+  }
+
+  @media (max-width: 960px) {
+    .project-grid {
+      grid-template-columns: repeat(var(--project-grid-columns-tablet, 2), minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

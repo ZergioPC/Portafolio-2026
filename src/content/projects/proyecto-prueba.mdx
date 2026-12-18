@@ -1,0 +1,94 @@
+---
+titulo: "How Not to Survive a Robot Invasion"
+slug: "proyecto-prueba"
+resumen: "Videojuego de acción desarrollado en Godot donde integré arte, música, diseño de sonido y programación en un mismo proyecto."
+descripcion: "Primer videojuego realizado de forma profesional. Esta página de prueba muestra cómo se integran imágenes reales del repositorio en cada uno de los contenedores del sistema."
+tags: ["Godot", "Videojuego", "Arte digital", "Diseño de sonido"]
+fecha: 2026-12-18
+imagen: "/images/proyectos/robot-invasion-portada.jpg"
+estado: "Completado"
+destacado: true
+---
+
+import gameBg from '../../assets/dev/main_projects/game/capa_juego_bg.jpg';
+import gamePlayer from '../../assets/dev/main_projects/game/capa_player.png';
+import gameTitulo from '../../assets/dev/main_projects/game/capa_titulo.png';
+
+import ProjectFullBleed from '../../components/project/ProjectFullBleed.astro';
+import ProjectTiltCard from '../../components/project/ProjectTiltCard.astro';
+import ProjectAutoFadeGallery from '../../components/project/ProjectAutoFadeGallery.astro';
+import ProjectGrid from '../../components/project/ProjectGrid.astro';
+import ProjectMedia from '../../components/project/ProjectMedia.astro';
+
+## Descripción general
+
+Este es el proyecto de prueba del sistema. Toda la página se construye desde un archivo MDX: el
+texto vive en Markdown y los bloques multimedia se insertan como componentes Astro en medio de la
+descripción. Las imágenes son archivos que ya existían en el repositorio, así que no quedan
+placeholders.
+
+Cada contenedor cumple una función distinta:
+
+- **Full bleed** para la captura principal, sin márgenes laterales.
+- **Tarjeta 3D** para el logotipo del juego, con profundidad sutil al mover el puntero.
+- **Grid** para agrupar recursos relacionados, como el personaje y el fondo.
+- **Galería automática** para una secuencia de fotos sin controles visibles.
+
+<ProjectFullBleed>
+  <ProjectMedia
+    src={gameBg.src}
+    alt="Captura del nivel principal de How Not to Survive a Robot Invasion"
+    caption="Contenedor full bleed: la imagen rompe el ancho del artículo."
+  />
+</ProjectFullBleed>
+
+## Desarrollo
+
+El proyecto se realizó de forma profesional en todos sus apartados: arte visual, música, diseño de
+sonido y programación. La navegación entre proyectos se resuelve con Content Collections, de modo
+que este archivo genera su propia página y sus etiquetas alimentan el buscador del listado.
+
+<ProjectTiltCard label="Logotipo del juego">
+  <ProjectMedia
+    src={gameTitulo.src}
+    alt="Logotipo de How Not to Survive a Robot Invasion"
+  />
+</ProjectTiltCard>
+
+## Recursos del juego
+
+Los recursos se importan directamente desde `src/assets`, por lo que Astro se encarga de
+optimizarlos y de resolver sus rutas según el `base` del sitio.
+
+<ProjectGrid columns={2}>
+  <ProjectMedia
+    src={gamePlayer.src}
+    alt="Personaje jugable del videojuego"
+    caption="Sprite del personaje"
+  />
+  <ProjectMedia
+    src={gameBg.src}
+    alt="Fondo del nivel del videojuego"
+    caption="Fondo del nivel"
+  />
+</ProjectGrid>
+
+## Galería de referencias
+
+La galería avanza sola con un fundido entre imágenes. No muestra botones y se detiene
+automáticamente cuando el sistema prefiere movimiento reducido.
+
+<ProjectAutoFadeGallery
+  images={[
+    '/blog/04_06_26/FF1.jpg',
+    '/blog/04_06_26/FF2.jpg',
+    '/blog/04_06_26/FF3.jpg',
+  ]}
+  alts={[
+    'Primera captura de referencia',
+    'Segunda captura de referencia',
+    'Tercera captura de referencia',
+  ]}
+  interval={3500}
+  label="Galería automática de imágenes"
+/>

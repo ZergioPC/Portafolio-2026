@@ -1,0 +1,86 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="project-tilt" data-project-tilt>
+  <div class="project-tilt-inner" data-project-tilt-inner>
+    <div class="project-tilt-content">
+      <slot />
+    </div>
+    {label && <p class="project-tilt-label">{label}</p>}
+  </div>
+</div>
+
+<script>
+  function initProjectTilt() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (reduceMotion || !finePointer) return;
+
+    document.querySelectorAll<HTMLElement>('[data-project-tilt]').forEach((card) => {
+      if (card.dataset.tiltReady === 'true') return;
+      card.dataset.tiltReady = 'true';
+
+      const inner = card.querySelector<HTMLElement>('[data-project-tilt-inner]');
+      if (!inner) return;
+
+      card.addEventListener('pointermove', (event: PointerEvent) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+        inner.style.transform = `perspective(1000px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        inner.style.transform = '';
+      });
+    });
+  }
+
+  initProjectTilt();
+  document.addEventListener('astro:page-load', initProjectTilt);
+</script>
+
+<style>
+  .project-tilt {
+    width: 100%;
+    perspective: 1000px;
+  }
+
+  .project-tilt-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+    padding: clamp(8px, 1.5vw, 14px);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(124, 108, 252, 0.1));
+    border: 1px solid rgba(179, 170, 255, 0.28);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.28);
+  }
+
+  .project-tilt-content {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .project-tilt-label {
+    margin: 12px 4px 2px;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-tilt-inner {
+      transition: none;
+    }
+  }
+</style>

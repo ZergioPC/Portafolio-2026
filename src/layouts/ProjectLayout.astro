@@ -1,0 +1,140 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import '@/css/styles.css';
+import '@/css/projects.css';
+
+import Footer from '@/components/Footer.astro';
+import LogoAnim from '@/components/custom/LogoAnim.astro';
+import ArrowHome from '@/components/Icons/ArrowHome.astro';
+import { resolveAssetUrl, tagHref } from '@/utils/project';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { titulo, resumen, tags, imagen, fecha, estado } = project.data;
+
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const cover = resolveAssetUrl(imagen);
+const pageTitle = `${titulo} | Sergio Palacios`;
+const keywords = tags.join(', ');
+const fechaTexto = fecha
+  ? new Intl.DateTimeFormat('es-ES', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(fecha)
+  : '';
+
+const ogImage = cover
+  ? cover.startsWith('http')
+    ? cover
+    : Astro.site
+      ? new URL(cover, Astro.site).href
+      : BASE + cover
+  : '';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={BASE + '/logo_monocolor.svg'} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@300..700&family=Zen+Dots&display=swap" rel="stylesheet" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={resumen} />
+    <meta name="keywords" content={keywords} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={resumen} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+  </head>
+
+  <body class="project-page">
+    <div class="global-bg" aria-hidden="true"></div>
+
+    <header id="inicio" class="project-topbar">
+      <div class="header-left">
+        <a href={BASE + '/'} class="back-link" aria-label="Volver al inicio">
+          <ArrowHome color="#fff" />
+        </a>
+        <a href={BASE + '/proyectos'} class="projects-crumb">Proyectos</a>
+      </div>
+      <div class="header-right">
+        <LogoAnim size={70} />
+      </div>
+    </header>
+
+    <main class="project-main">
+      <article class="project-article">
+        <div class="project-hero">
+          <p class="project-eyebrow">Proyecto</p>
+          <h1 class="project-title">{titulo}</h1>
+
+          <div class="project-meta">
+            {estado && <span class="project-estado">{estado}</span>}
+            {
+              fecha && (
+                <time datetime={fecha.toISOString().slice(0, 10)}>{fechaTexto}</time>
+              )
+            }
+          </div>
+
+          {
+            tags.length > 0 && (
+              <div class="project-tags" aria-label="Etiquetas del proyecto">
+                {tags.map((tag) => (
+                  <a class="project-tag" href={tagHref(tag)}>
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+
+          <p class="project-resumen">{resumen}</p>
+        </div>
+
+        {
+          cover && (
+            <figure class="project-cover">
+              <img src={cover} alt={`Portada del proyecto ${titulo}`} loading="eager" />
+            </figure>
+          )
+        }
+
+        <div class="project-content">
+          <slot />
+        </div>
+      </article>
+
+      <nav class="project-nav" aria-label="Navegación entre proyectos">
+        <a href={BASE + '/proyectos'} class="project-nav-link">← Ver todos los proyectos</a>
+        <a href="#inicio" class="project-nav-link">Volver arriba ↑</a>
+      </nav>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .global-bg {
+    z-index: -1;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #020024;
+    background: linear-gradient(180deg, rgb(15, 6, 24) 20%, rgb(49, 33, 56) 100%);
+  }
+</style>

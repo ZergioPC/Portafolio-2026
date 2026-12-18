@@ -36,7 +36,6 @@ WORD SWITCHER
 
 
 html, body {
-  overflow-x: hidden;
   font-family: "Fredoka", sans-serif;
   color: white;
 }

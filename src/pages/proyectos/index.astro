@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+
+import Layout from '@/layouts/Layout.astro';
+import Division from '@/components/utils/Division.astro';
+import ProjectCard from '@/components/project/ProjectCard.astro';
+import { normalizeTag, projectHref } from '@/utils/project';
+import '@/css/projects.css';
+
+const entries = await getCollection('projects', ({ data }) =>
+  import.meta.env.PROD ? !data.draft : true,
+);
+
+entries.sort(
+  (a, b) => (b.data.fecha?.valueOf() ?? 0) - (a.data.fecha?.valueOf() ?? 0),
+);
+
+const tagsByKey = new Map<string, string>();
+
+const projects = entries.map((entry) => {
+  const tags = entry.data.tags
+    .map((label) => ({ label, key: normalizeTag(label) }))
+    .filter((tag) => tag.key.length > 0);
+
+  tags.forEach((tag) => {
+    if (!tagsByKey.has(tag.key)) tagsByKey.set(tag.key, tag.label);
+  });
+
+  return {
+    title: entry.data.titulo,
+    resumen: entry.data.descripcion ?? entry.data.resumen,
+    imagen: entry.data.imagen,
+    estado: entry.data.estado,
+    fecha: entry.data.fecha
+      ? new Intl.DateTimeFormat('es-ES', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(entry.data.fecha)
+      : undefined,
+    href: projectHref(entry.id),
+    tags,
+  };
+});
+
+const tagFilters = [...tagsByKey.entries()]
+  .map(([key, label]) => ({ key, label }))
+  .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+---
+
+<Layout titulo="Proyectos - Sergio Palacios">
+  <main class="projects-index" id="inicio">
+    <header class="projects-hero">
+      <p class="project-eyebrow">Portafolio</p>
+      <h1>Proyectos</h1>
+      <p class="projects-lead">
+        Explora cada proyecto en detalle. Usa las etiquetas para filtrar por tecnología, tipo de
+        contenido o área de trabajo.
+      </p>
+    </header>
+
+    <Division width_val={0} height_val={30} />
+
+    <div id="projects-browser" class="projects-browser">
+      <div class="projects-controls">
+        <label class="projects-search">
+          <span class="sr-only">Buscar proyectos</span>
+          <input
+            type="search"
+            data-project-search
+            placeholder="Buscar por título, resumen o etiqueta…"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="projects-filter-bar" role="group" aria-label="Filtrar por etiqueta">
+          <button type="button" class="tag-filter is-active" data-tag="" aria-pressed="true">
+            Todos
+          </button>
+          {
+            tagFilters.map((tag) => (
+              <button type="button" class="tag-filter" data-tag={tag.key} aria-pressed="false">
+                #{tag.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="projects-count" data-projects-count aria-live="polite">
+        {projects.length} de {projects.length} proyectos
+      </p>
+
+      <div class="projects-grid">
+        {projects.map((project) => <ProjectCard {...project} />)}
+      </div>
+
+      <p class="projects-empty" data-projects-empty hidden>
+        No hay proyectos que coincidan con la búsqueda.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const browser = document.getElementById('projects-browser') as HTMLElement | null;
+
+    if (browser) {
+      const cards = Array.from(browser.querySelectorAll<HTMLElement>('[data-project-card]'));
+      const filters = Array.from(browser.querySelectorAll<HTMLElement>('[data-tag]'));
+      const searchInput = browser.querySelector<HTMLInputElement>('[data-project-search]');
+      const count = browser.querySelector<HTMLElement>('[data-projects-count]');
+      const empty = browser.querySelector<HTMLElement>('[data-projects-empty]');
+
+      let activeTag = '';
+
+      const applyFilters = () => {
+        const query = (searchInput?.value ?? '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags ?? '').split('|').filter(Boolean);
+          const haystack = (card.dataset.search ?? '').toLowerCase();
+          const matchesTag = !activeTag || tags.includes(activeTag);
+          const matchesText = !query || haystack.includes(query);
+          const show = matchesTag && matchesText;
+
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        filters.forEach((filter) => {
+          const isActive = (filter.dataset.tag ?? '') === activeTag;
+          filter.classList.toggle('is-active', isActive);
+          filter.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        if (count) count.textContent = `${visible} de ${cards.length} proyectos`;
+        if (empty) empty.hidden = visible !== 0;
+      };
+
+      const readUrl = () => {
+        activeTag = new URLSearchParams(window.location.search).get('tag') ?? '';
+        applyFilters();
+      };
+
+      const selectTag = (tag: string) => {
+        activeTag = tag;
+        const url = new URL(window.location.href);
+
+        if (tag) url.searchParams.set('tag', tag);
+        else url.searchParams.delete('tag');
+
+        window.history.pushState({}, '', url);
+        applyFilters();
+      };
+
+      filters.forEach((filter) => {
+        filter.addEventListener('click', () => selectTag(filter.dataset.tag ?? ''));
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+      window.addEventListener('popstate', readUrl);
+      readUrl();
+    }
+  </script>
+</Layout>
