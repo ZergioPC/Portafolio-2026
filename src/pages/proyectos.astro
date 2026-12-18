@@ -1,24 +1,46 @@
 ---
-import { getCollection } from 'astro:content';
-
 import Layout from '@/layouts/Layout.astro';
 import Division from '@/components/utils/Division.astro';
 import ProjectCard from '@/components/project/ProjectCard.astro';
 import { normalizeTag, projectHref } from '@/utils/project';
 import '@/css/projects.css';
 
-const entries = await getCollection('projects', ({ data }) =>
-  import.meta.env.PROD ? !data.draft : true,
-);
+interface ProjectData {
+  titulo: string;
+  resumen: string;
+  descripcion?: string;
+  tags?: string[];
+  fecha?: Date | string;
+  imagen?: string;
+  estado?: string;
+  slug?: string;
+  draft?: boolean;
+}
 
-entries.sort(
-  (a, b) => (b.data.fecha?.valueOf() ?? 0) - (a.data.fecha?.valueOf() ?? 0),
-);
+// Los MDX viven en `src/pages/proyectos`. Leerlos directamente evita depender
+// de la store de Content Collections, que puede quedar vacía en sesiones de dev.
+const mdxModules = import.meta.glob('/src/pages/proyectos/*.mdx', {
+  eager: true,
+}) as Record<string, { frontmatter?: ProjectData }>;
+
+const dateValue = (value?: Date | string) => (value ? new Date(value).valueOf() : 0);
+
+const entries = Object.entries(mdxModules)
+  .filter(([, mod]) => (import.meta.env.PROD ? !mod.frontmatter?.draft : true))
+  .map(([path, mod]) => {
+    const data = mod.frontmatter ?? {};
+    return {
+      id: data.slug ?? path.split('/').pop()!.replace(/\.mdx$/, ''),
+      data,
+    };
+  });
+
+entries.sort((a, b) => dateValue(b.data.fecha) - dateValue(a.data.fecha));
 
 const tagsByKey = new Map<string, string>();
 
 const projects = entries.map((entry) => {
-  const tags = entry.data.tags
+  const tags = (entry.data.tags ?? [])
     .map((label) => ({ label, key: normalizeTag(label) }))
     .filter((tag) => tag.key.length > 0);
 
@@ -37,7 +59,7 @@ const projects = entries.map((entry) => {
           month: 'short',
           year: 'numeric',
           timeZone: 'UTC',
-        }).format(entry.data.fecha)
+        }).format(new Date(entry.data.fecha))
       : undefined,
     href: projectHref(entry.id),
     tags,
