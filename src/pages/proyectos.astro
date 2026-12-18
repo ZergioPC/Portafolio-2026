@@ -50,7 +50,7 @@ const projects = entries.map((entry) => {
 
   return {
     title: entry.data.titulo,
-    resumen: entry.data.descripcion ?? entry.data.resumen,
+    resumen: entry.data.resumen ?? entry.data.descripcion,
     imagen: entry.data.imagen,
     estado: entry.data.estado,
     fecha: entry.data.fecha
