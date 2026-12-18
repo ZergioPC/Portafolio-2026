@@ -15,6 +15,7 @@ import BubbleGraph from '@/components/custom/BubbleGraph.astro';
 import DevMainProjects from '@/components/section_dev/MainProjectsContainer/index.astro'
 import DevOtherProjects from '@/components/section_dev/OtherProjectsContainer/index.astro'
 import FeaturedProjects from '@/components/section_dev/FeaturedProjects/index.astro'
+import ProjectsCarousel from '@/components/section_dev/ProjectsCarousel/index.astro'
 
 import MusicVideoPlayer from "@/components/section_music/MusicVideoPlayer/index.astro"
 import Models3DContainer from "@/components/section_model3d/Models3DContainer/index.astro"
@@ -100,7 +101,11 @@ interface PostData {
     <AboutSection />
   </section>
 
-  <Division width_val={0} height_val={100} />
+  <Division width_val={0} height_val={60} />
+
+  <section class="section-class">
+    <ProjectsCarousel />
+  </section>
   
   <!--<div id="blog"></div>
   <Division width_val={0} height_val={100} />
