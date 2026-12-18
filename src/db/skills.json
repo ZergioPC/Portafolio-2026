@@ -1,0 +1,44 @@
+﻿[
+  {
+    "name": "Modelado 3D",
+    "emoji": "🧊",
+    "tools": ["Blender", "Maya", "Substance 3D Painter"],
+    "specialties": ["Hard Surface", "Low Poly", "UV Mapping", "Texturizado"]
+  },
+  {
+    "name": "Animación",
+    "emoji": "🎬",
+    "tools": ["Blender", "Maya", "After Effects"],
+    "specialties": ["2D", "3D", "Motion Graphics", "Rigging"]
+  },
+  {
+    "name": "Desarrollo Web",
+    "emoji": "💻",
+    "tools": ["HTML", "CSS", "JavaScript", "TypeScript", "Astro", "React"],
+    "specialties": ["Frontend", "Diseño Responsive", "UI/UX", "Accesibilidad"]
+  },
+  {
+    "name": "Game Developer",
+    "emoji": "🎮",
+    "tools": ["Godot", "Unity", "Blender"],
+    "specialties": ["Gameplay Programming", "Level Design", "Prototipado", "Mecánicas de juego"]
+  },
+  {
+    "name": "Produccion Musical",
+    "emoji": "🎵",
+    "tools": ["Reaper", "FL Studio"],
+    "specialties": ["Composición", "Mezcla", "Diseño de Sonido", "Arreglos"]
+  },
+  {
+    "name": "Transmiciones en vivo",
+    "emoji": "📡",
+    "tools": ["OBS Studio"],
+    "specialties": ["Configuración de escenas", "Audio en vivo", "Streaming", "Overlays"]
+  },
+  {
+    "name": "Diseño Gráfico",
+    "emoji": "🎨",
+    "tools": ["Photoshop", "Illustrator", "GIMP", "Inkscape", "Krita"],
+    "specialties": ["Branding", "Ilustración", "Edición de imagen", "Composición visual"]
+  }
+]

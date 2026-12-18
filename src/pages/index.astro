@@ -22,8 +22,7 @@ import BlogPostsContainer from "@/components/section_blog/BlogPostsContainer/ind
 import ContainerHover from '@/components/ContainerHover.astro';
 import Container from '@/components/Container.astro';
 import Division from '@/components/utils/Division.astro';
-import FormalList from '@/components/FormalList.astro';
-import IconsList from '@/components/IconsList.astro';
+import SkillsSection from '@/components/section_skills/SkillsSection.astro';
 import SeeMore from '@/components/custom/SeeMore.astro';
 
 interface BlogFrontmatter {
@@ -68,108 +67,21 @@ const sortedPosts: PostData[] = Object.values(blogModules)
 
   <Hero id="inicio" />
 
-  <Division width_val={0} height_val={25} />
-  <h2 style="text-align: center;">Proyectos en Redes</h2>
-  <Division width_val={0} height_val={25} />
-
-  <section class="section-class">
-    <SocialMediaGallery />
-  </section>
-
+  <div id="skills"></div>
   <Division width_val={0} height_val={100} />
   <h2 style="text-align: center;">Skills</h2>
   <Division width_val={0} height_val={25} />
 
   <section class="section-class">
-    <div 
-      class="two-columns-grid-2"
-      style="gap: 20px;"
-    >
-      <div>
-        <h3>Comercial</h3>
-        <Division width_val={0} height_val={10} />
-        <FormalList 
-          radius="15px"
-          items={[
-            "Adobe After Effects",
-            "Adobe Illustrator",
-            "Adobe Photoshop",
-            "Adobe Premiere",
-            "Adobe Substance",
-            "Autodesk Maya 3D",
-            "Unity Engine",
-            "Microsoft Word",
-            "Microsoft Powerpoint",
-            "Microsoft Excel",
-          ]}
-        />
-      </div>
-      <div>
-        <h3 style="text-align: right;">Open Source</h3>
-        <Division width_val={0} height_val={10} />
-        <IconsList
-          border_radius={15}
-          blur={5} 
-          items={[
-            { name: "Blender", url: "https://blender.org", image: BASE + "/third_part_logos/blender_icon_512x512.png" },
-            { name: "GIMP", url: "https://gimp.org", image: BASE + "/third_part_logos/gimp.png" },
-            { name: "Godot", url: "https://godotengine.org", image: BASE + "/third_part_logos/godot.svg" },
-            { name: "Inkscape", url: "https://inkscape.org", image: BASE + "/third_part_logos/Inkscape_Logo.svg.png" },
-            { name: "Krita", url: "https://krita.org", image: BASE + "/third_part_logos/krita.png" },
-            { name: "Reaper", url: "https://reaper.fm", image: BASE + "/third_part_logos/reaper.png" },
-            { name: "OBS Studio", url: "https://obsproject.com", image: BASE + "/third_part_logos/obs_studio.png" },
-          ]}
-        />
-        <small class="legal-advice">
-          <br>
-          The icons and trademarks shown on this portfolio belong to their respective owners and are used solely for identification purposes. Their presence does not imply affiliation, endorsement, or sponsorship.
-        </small>
-      </div>
-    </div>
+    <SkillsSection />
   </section>
 
-  <div id="programacion"></div>
   <Division width_val={0} height_val={100} />
 
+  <h2 style="text-align: center;">Proyectos en Redes</h2>
+  <Division width_val={0} height_val={25} />
   <section class="section-class">
-    <ContainerHover 
-      border_radius={15}
-      padding_value={50}
-    >
-      <div class="two-columns-grid">
-        <TitleSection
-          titulo="Programación"
-        >
-          <p>Es una de mis principales habilidades, cuento con experiencia en el <strong>desarrollo de videojuegos</strong> y en la <strong>programación web.</strong> habiendo desarrollado proyectos desde el bocetado inicial hasta la entrega final, y de ser necesario, iteraciones para mejorar o agregar funcionalidades nuevas.</p>
-        </TitleSection>
-        <BubbleGraph
-          items={[
-            { image: BASE + "/third_part_logos/js.svg",  size: 90,  label: 'Javascript'},
-            { image: BASE + "/third_part_logos/html.svg",  size: 60,  label: 'HTML'},
-            { image: BASE + "/third_part_logos/css.svg",  size: 60,  label: 'CSS'},
-            { image: BASE + "/third_part_logos/postgresql.png",  size: 30,  label: 'PostgreSQL'},
-            { image: BASE + "/third_part_logos/fastapi.svg",  size: 40,  label: 'FastApi'},
-            { image: BASE + "/third_part_logos/astro.png",  size: 30,  label: 'Astro'},
-            { image: BASE + "/third_part_logos/python.svg",  size: 60,  label: 'Python'},
-            { image: BASE + "/third_part_logos/react-logo.svg",  size: 50,  label: 'React'},
-            { image: BASE + "/third_part_logos/tux-linux.svg",  size: 30,  label: 'Linux'},
-            { image: BASE + "/third_part_logos/ts-logo-128.svg",  size: 20,  label: 'Typescript'},
-            { image: BASE + "/third_part_logos/docker.png",  size: 20,  label: 'Docker'},
-          ]}
-          width={700}
-          height={500}
-          colorAccent="#7c6cfc"
-          colorAccentHi="#b3aaff"
-          colorLabel="#000"
-          colorRing="rgba(255,255,255,0.45)"
-          colorShadow="rgba(124,108,252,0.0)"
-        />
-        <small class="legal-advice">
-          <br>
-          The icons and trademarks shown on this portfolio belong to their respective owners and are used solely for identification purposes. Their presence does not imply affiliation, endorsement, or sponsorship.
-        </small>
-      </div>
-    </ContainerHover>
+    <SocialMediaGallery />
   </section>
 
   <Division width_val={0} height_val={100} />
