@@ -1,0 +1,232 @@
+---
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+---
+
+<section class="section-class about-section">
+  <div class="about-layout">
+    <!-- Fotos pequeñas alrededor -->
+    <figure class="about-photo is-placeholder about-photo--small about-photo--p1">
+      <img src={BASE + '/images/about/foto-1.jpg'} alt="Sergio foto 1" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">Foto 1</span>
+    </figure>
+
+    <figure class="about-photo is-placeholder about-photo--small about-photo--p2">
+      <img src={BASE + '/images/about/foto-2.jpg'} alt="Sergio foto 2" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">Foto 2</span>
+    </figure>
+
+    <!-- Bloque central: foto principal + texto debajo -->
+    <div class="about-center">
+      <figure class="about-photo is-placeholder about-photo--main">
+        <img src={BASE + '/images/about/foto-principal.jpg'} alt="Foto de Sergio Palacios" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+        <span class="photo-placeholder-label">Foto principal</span>
+      </figure>
+      <div class="about-text">
+        <p class="about-intro">
+          ¡Hola! Soy <strong>Sergio Palacios</strong>, ingeniero multimedia apasionado por crear experiencias
+          que mezclen tecnología, arte y narrativa.
+        </p>
+        <p>
+          Aquí puedes escribir una descripción más personal sobre ti: tu trayectoria, lo que te inspira,
+          tus intereses y lo que te motiva a crear. Este texto es un placeholder para que lo reemplaces
+          con tu historia.
+        </p>
+      </div>
+    </div>
+
+    <figure class="about-photo is-placeholder about-photo--small about-photo--p3">
+      <img src={BASE + '/images/about/foto-3.jpg'} alt="Sergio foto 3" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">Foto 3</span>
+    </figure>
+
+    <figure class="about-photo is-placeholder about-photo--small about-photo--p4">
+      <img src={BASE + '/images/about/foto-4.jpg'} alt="Sergio foto 4" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">Foto 4</span>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(120px, 220px) minmax(280px, 420px) minmax(120px, 220px);
+    grid-template-areas:
+      "p1 center p2"
+      "p3 center p4";
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 1100px);
+    margin: 0 auto;
+  }
+
+  .about-center {
+    grid-area: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding: 0.5rem;
+    z-index: 2;
+  }
+
+  .about-photo {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(145deg, rgba(127, 119, 221, 0.22), rgba(29, 158, 117, 0.12));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .about-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Placeholder visible cuando no hay imagen */
+  .about-photo.is-placeholder,
+  .about-photo:not(:has(img[src])) {
+    min-height: 100%;
+  }
+
+  .photo-placeholder-label {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.03em;
+    padding: 0.75rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .about-photo.is-placeholder .photo-placeholder-label {
+    display: flex;
+  }
+
+  /* Fallback: muestra la etiqueta si la imagen falla / está vacía visualmente */
+  .about-photo img[src=""],
+  .about-photo img:not([src]) {
+    display: none;
+  }
+
+  .about-photo--main {
+    width: min(320px, 78vw);
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .about-photo--small {
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 1 / 1;
+    justify-self: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .about-photo--small:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  }
+
+  .about-photo--p1 { grid-area: p1; transform: rotate(-3deg); }
+  .about-photo--p2 { grid-area: p2; transform: rotate(3deg); }
+  .about-photo--p3 { grid-area: p3; transform: rotate(2deg); }
+  .about-photo--p4 { grid-area: p4; transform: rotate(-2deg); }
+
+  .about-photo--p1:hover,
+  .about-photo--p4:hover { transform: rotate(-3deg) translateY(-4px) scale(1.02); }
+  .about-photo--p2:hover,
+  .about-photo--p3:hover { transform: rotate(3deg) translateY(-4px) scale(1.02); }
+
+  .about-text {
+    max-width: 520px;
+    line-height: 1.75;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .about-text p + p {
+    margin-top: 0.9rem;
+  }
+
+  .about-intro {
+    font-size: 1.08rem;
+  }
+
+  .about-text strong {
+    color: #ffffff;
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .about-layout {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "p1    p2"
+        "center center"
+        "p3    p4";
+      gap: 1rem;
+      max-width: 680px;
+    }
+
+    .about-center {
+      padding: 0.5rem 0;
+    }
+
+    .about-photo--small {
+      max-width: 240px;
+    }
+
+    .about-photo--p1,
+    .about-photo--p2,
+    .about-photo--p3,
+    .about-photo--p4 {
+      transform: none;
+    }
+
+    .about-photo--p1:hover,
+    .about-photo--p2:hover,
+    .about-photo--p3:hover,
+    .about-photo--p4:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 560px) {
+    .about-layout {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "p1    p2"
+        "center center"
+        "p3    p4";
+      gap: 0.75rem;
+    }
+
+    .about-photo--main {
+      width: min(280px, 74vw);
+    }
+
+    .about-photo--small {
+      max-width: 100%;
+      border-radius: 14px;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      padding: 0 0.25rem;
+    }
+  }
+</style>

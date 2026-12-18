@@ -25,6 +25,7 @@ import Container from '@/components/Container.astro';
 import Division from '@/components/utils/Division.astro';
 import SkillsSection from '@/components/section_skills/SkillsSection.astro';
 import SeeMore from '@/components/custom/SeeMore.astro';
+import AboutSection from '@/components/AboutSection.astro';
 
 interface BlogFrontmatter {
   titulo: string
@@ -68,21 +69,10 @@ const sortedPosts: PostData[] = Object.values(blogModules)
 
   <Hero id="inicio" />
 
-  <div id="about"></div>
-  <Division width_val={0} height_val={100} />
-  
-  <h2 style="text-align: center;">Quien Soy</h2>
-  <Division width_val={0} height_val={25} />
-
-  <section class="section-class">
-    Aqui quien soy y poner una foto mia
-  </section>
-
   <div id="proyects"></div>
-  <Division width_val={0} height_val={100} />
-  
+    
   <h2 style="text-align: center;">Proyectos Destacados</h2>
-  <Division width_val={0} height_val={25} />
+  <Division width_val={0} height_val={50} />
 
   <section class="section-class">
     <FeaturedProjects />
@@ -98,8 +88,18 @@ const sortedPosts: PostData[] = Object.values(blogModules)
     <SkillsSection />
   </section>
 
+  
+  <div id="about"></div>
   <Division width_val={0} height_val={100} />
-
+  
+  <h2 style="text-align: center;">Quien Soy</h2>
+  <Division width_val={0} height_val={25} />
+  
+  <section class="section-class">
+    <AboutSection />
+  </section>
+  
+  <Division width_val={0} height_val={100} />
   <h2 style="text-align: center;">Proyectos en Redes</h2>
   <Division width_val={0} height_val={25} />
   <section class="section-class">

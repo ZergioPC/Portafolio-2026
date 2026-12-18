@@ -229,18 +229,21 @@ const hasMultiple = projects.length > 1;
 <style>
   .featured-projects {
     display: grid;
+    box-sizing: border-box;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 28px;
     align-items: stretch;
     width: 100%;
+    margin: 0 40px;
   }
 
   .featured-info {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 16px;
+    margin-right: 20%;
     padding: 28px 10px 28px 4px;
   }
 
@@ -547,8 +550,10 @@ const hasMultiple = projects.length > 1;
     }
 
     .featured-info {
+      margin-right: 0;
       padding: 8px 4px 0;
       max-width: 680px;
+      align-items: flex-start;
     }
 
     .featured-description {
@@ -575,7 +580,6 @@ const hasMultiple = projects.length > 1;
     }
 
     .btn-primary {
-      width: 100%;
       justify-content: center;
     }
 
