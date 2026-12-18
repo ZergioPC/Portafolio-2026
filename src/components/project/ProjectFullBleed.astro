@@ -19,11 +19,10 @@ const { background } = Astro.props;
 <style>
   .project-fullbleed {
     width: 100vw;
-    position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
+    /* `.project-content > *` limita los hijos directos al ancho del artículo;
+       esta franja debe poder romper ese límite. */
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
     padding: clamp(20px, 4vw, 52px) 0;
     box-sizing: border-box;
     background: var(

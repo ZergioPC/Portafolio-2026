@@ -7,6 +7,13 @@
   --project-text-muted: rgba(255, 255, 255, 0.62);
 }
 
+/* Los bloques full-bleed usan 100vw (que incluye la barra de scroll). Recortar
+   el desbordamiento evita un scroll horizontal de unos pocos píxeles. */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* ── Barra superior ───────────────────────────────────────────── */
 .project-topbar {
   position: fixed;
