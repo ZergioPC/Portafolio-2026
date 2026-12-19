@@ -5,7 +5,7 @@ slug: "06-cuento-acentos"
 resumen: "WebApp educativa para divulgar los dialectos de Colombia."
 descripcion: "Aplicación web pensada para que niños ejerciten la lectura y conozcan acerca de los diferentes acentos y dialectos de las regiones de Colómbia"
 tags: ["React", "Blender", "Model3D", "Programación Web", "Educativo", "IA"]
-fecha: 2026-12-18
+fecha: 2026-11-13
 imagen: "/images/proyectos/robot-invasion-portada.jpg"
 estado: "Finalizado"
 destacado: false
@@ -17,6 +17,18 @@ import ProjectAutoFadeGallery from '@/components/project/ProjectAutoFadeGallery.
 import ProjectGrid from '@/components/project/ProjectGrid.astro';
 import ProjectMedia from '@/components/project/ProjectMedia.astro';
 import ProjectTable from '@/components/project/ProjectTable.astro';
+
+import img_uml_mapa from '@/assets/projects/06_cuentoacentos/arquitectura.png'
+import img_uml_userflow from '@/assets/projects/06_cuentoacentos/userFlow.png'
+
+import mapa3d_1 from '@/assets/projects/06_cuentoacentos/3d_mapa1.png'
+import mapa3d_2 from '@/assets/projects/06_cuentoacentos/3d_mapa2.png'
+import mapa3d_3 from '@/assets/projects/06_cuentoacentos/3d_mapa3.png'
+
+import example1 from '@/assets/projects/06_cuentoacentos/ejemplo_1.png'
+import example2 from '@/assets/projects/06_cuentoacentos/ejemplo_2.png'
+import example3 from '@/assets/projects/06_cuentoacentos/ejemplo_3.png'
+import example4 from '@/assets/projects/06_cuentoacentos/ejemplo_4.png'
 
 ## Objetivos del Proyecto
 
@@ -31,17 +43,67 @@ En la asignatura de Integración Multimedia, se estableció el desarrollo de un 
 
 En conjunto con mis compañeros, se decidió crear una aplicación donde se escuchasen y comparacen acentos de las diferentes regiones del país, teniendo como referente visual e interactivo la aplicación de **Duolingo.**
 
+<ProjectTiltCard label="Arquitectura del sitio">
+  <ProjectMedia
+    src={img_uml_mapa.src}
+    alt="Arquitectura del sitio web"
+  />
+</ProjectTiltCard>
+
 Mi rol durante el desarrollo fue de programador, por lo que una vez decidido el publico objetivo y el alcance de la app, comencé a desarrollar los diagramas de flujo.
 
-(fotos diagramas de flujo)
+<ProjectFullBleed>
+  <ProjectMedia
+    src={img_uml_userflow.src}
+    alt="Diagrama de flujo de usuario"
+    caption="Userflow."
+  />
+</ProjectFullBleed>
 
 Una vez terminado el diagrama, se procede con la creación de la escena principal, el cual consiste en un mapa 3D interactuable, el cual se modela en 3D a partir de archivos SVG.
 
-(Fotos modelos 3D)
+<ProjectGrid columns={3}>
+  <ProjectMedia
+    src={mapa3d_1.src}
+    alt="Captura del mapa de colombia modelado en blender"
+    caption=""
+  />
+  <ProjectMedia
+    src={mapa3d_3.src}
+    alt="Captura del texturizado de colombia en blender"
+    caption=""
+  />
+  <ProjectMedia
+    src={mapa3d_2.src}
+    alt="Captura del mapa de UVs de colombia en blender"
+    caption=""
+  />
+</ProjectGrid>
 
 Finalmente, haciendo uso de herramientas como OpenCode, se orquesta la crea la aplicación final.
 
-(Fotos de la APP)
+<ProjectGrid columns={4}>
+  <ProjectMedia
+    src={example1.src}
+    alt="Captura del inicio de la app"
+    caption="Menú de inicio"
+  />
+  <ProjectMedia
+    src={example2.src}
+    alt="Captura del mapa de la app"
+    caption="Mapa interactivo"
+  />
+  <ProjectMedia
+    src={example3.src}
+    alt="Captura de la lectura de acentos"
+    caption="Lector y comparador de acentos"
+  />
+  <ProjectMedia
+    src={example4.src}
+    alt="Captura del minijuego de trivia"
+    caption="Trivia"
+  />
+</ProjectGrid>
 
 Por ultimo, se implementa una encuesta UMUX para obtener metricas y evaluar el rendimiento de la aplicación.
 
