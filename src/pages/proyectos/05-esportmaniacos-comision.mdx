@@ -3,10 +3,73 @@ layout: ../../layouts/ProjectLayout.astro
 titulo: "Esportmaníacos Comisión Freelance"
 slug: "05-esportmaniacos-comision"
 resumen: "Diseño de gráficos, infografías y miniaturas para Esportmaníacos."
-descripcion: "Un programa de esports en españa me contacta para realizar cuatro plantillas en photoshop."
+descripcion: "Un programa de esports en españa me contacta para realizar cinco plantillas en photoshop."
 tags: ["Photoshop", "League of Legends", "Esports", "Diseño Gráfico", "Youtube"]
-fecha: 2026-12-18
+fecha: 2026-10-05
 imagen: "/images/proyectos/robot-invasion-portada.jpg"
 estado: "Finalizado"
 destacado: true
 ---
+import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
+import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
+import ProjectAutoFadeGallery from '@/components/project/ProjectAutoFadeGallery.astro';
+import ProjectGrid from '@/components/project/ProjectGrid.astro';
+import ProjectMedia from '@/components/project/ProjectMedia.astro';
+import ProjectTable from '@/components/project/ProjectTable.astro';
+
+## Objetivos del Proyecto
+
+Esportmaniacos es un programa de esports donde se habla del competitivo centrado en europa. Durante estas fechas se aproximaba un evento importante en la escena y querían diferentes gráficos e infografías para presentar durante la escena, por lo que necesitaban la creación de 5 plantillas:
+
+* Editable para miniaturas del canal de youtube.
+* Editable infografía que presenta los temas a tratar en el programa.
+* Editable tabla con los equipos de la LEC y sus jugadores.
+* Editable ficha tecnica para hablar de los equipos participantes en Worlds.
+* Editable tabla de predicciones para los partidos de Worlds de cada miembro del programa.
+
+## Desarrollo del Proyecto
+
+Primero se estudia el lenguaje visual y branding del programa, entendiendo que su paleta de colores ronda alrededor del azul y el amarillo, y tienen una tipografía similar a IMPACT, de tipo sans-serif de clasificación neogrotesca o industria.
+
+<ProjectTable minItemWidth={240}>
+  <div>
+    <div 
+      style="
+        display: block; 
+        width: auto; 
+        height: 80px; 
+        background-color: #022752;
+        border-radius: 15px;"
+    ></div>
+  </div>
+  <div>
+    <div 
+      style="
+        display: block; 
+        width: auto; 
+        height: 80px; 
+        background-color: #ffbe00;
+        border-radius: 15px;"
+    ></div>
+  </div>
+</ProjectTable>
+
+A partir de esta información se construyen el sumario y las miniaturas. Dando más libertad estética a la ficha tecnica, la tabla de predicciones y la tabla de equipos, al estar relacionados a eventos especiales y no a la marca en si.
+
+### miniaturas
+
+(video speed art)
+
+## sumario
+
+
+
+## Conclusiones
+
+Además de la plantilla, se realiza entrega de un documento con instrucciones sobre como utilizar cada plantilla, la función de cada capa/grupo, y que opciones cuentan.
+
+(fotos instrucciones)
+
+Finalmente así lucen los diseños ya en uso:
+
+(fotos de los diseños)
