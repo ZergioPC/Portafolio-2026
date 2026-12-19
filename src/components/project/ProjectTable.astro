@@ -1,0 +1,76 @@
+---
+interface Props {
+  /** Ancho mínimo de cada celda antes de pasar a otra fila. */
+  minItemWidth?: number | string;
+  gap?: number;
+}
+
+const { minItemWidth = 220, gap = 16 } = Astro.props;
+const minItemWidthValue =
+  typeof minItemWidth === 'number' ? `${minItemWidth}px` : minItemWidth;
+
+const style = [
+  `--project-table-min: ${minItemWidthValue}`,
+  `--project-table-gap: ${gap}px`,
+].join('; ');
+---
+
+<div class="project-table" style={style}>
+  <slot />
+</div>
+
+<style>
+  .project-table {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(var(--project-table-min, 220px), 100%), 1fr)
+    );
+    gap: var(--project-table-gap, 16px);
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .project-table > :global(*) {
+    margin: 0;
+    min-width: 0;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.86);
+    line-height: 1.6;
+    box-sizing: border-box;
+  }
+
+  .project-table > :global(*) > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .project-table > :global(*) > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .project-table > :global(*) :global(h3),
+  .project-table > :global(*) :global(h4),
+  .project-table > :global(*) :global(strong) {
+    color: #fff;
+  }
+
+  .project-table > :global(*) :global(h3),
+  .project-table > :global(*) :global(h4) {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .project-table > :global(*) :global(ul),
+  .project-table > :global(*) :global(ol) {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  .project-table > :global(*) :global(li + li) {
+    margin-top: 0.45em;
+  }
+</style>
