@@ -2,42 +2,143 @@
 interface Props {
   columns?: number;
   gap?: number;
+  /** Altura mínima de cada ítem. Acepta número (px) o cualquier valor CSS. */
+  minItemHeight?: number | string;
+  /** Altura máxima de cada ítem. Acepta número (px) o cualquier valor CSS. */
+  maxItemHeight?: number | string;
+  /** Altura objetivo de fila. Si se define, los ítems se ajustan por proporción (los anchos ocupan más). */
+  rowHeight?: number | string;
 }
 
-const { columns = 2, gap = 18 } = Astro.props;
+const { columns = 2, gap = 18, minItemHeight, maxItemHeight, rowHeight } = Astro.props;
 const desktopColumns = Math.max(1, Math.min(4, columns));
 const tabletColumns = Math.min(2, desktopColumns);
+
+const toCssSize = (value?: number | string) =>
+  typeof value === 'number' ? `${value}px` : value;
+
+const minItemHeightValue = toCssSize(minItemHeight);
+const maxItemHeightValue = toCssSize(maxItemHeight);
+const rowHeightValue = toCssSize(rowHeight);
+
+// Si hay maxItemHeight (sin rowHeight explícito), usamos esa altura como altura
+// fija de fila para que el relleno interno sea estable y no colapse.
+const resolvedRowHeight = rowHeightValue ?? maxItemHeightValue;
+
+const style = [
+  `--project-grid-columns: ${desktopColumns}`,
+  `--project-grid-columns-tablet: ${tabletColumns}`,
+  `--project-grid-gap: ${gap}px`,
+  minItemHeightValue ? `--project-grid-item-min-height: ${minItemHeightValue}` : '',
+  maxItemHeightValue ? `--project-grid-item-max-height: ${maxItemHeightValue}` : '',
+  resolvedRowHeight ? `--project-grid-row-height: ${resolvedRowHeight}` : '',
+]
+  .filter(Boolean)
+  .join('; ');
 ---
 
 <div
-  class="project-grid"
-  style={`--project-grid-columns: ${desktopColumns}; --project-grid-columns-tablet: ${tabletColumns}; --project-grid-gap: ${gap}px;`}
+  class:list={[
+    'project-grid',
+    { 'has-row-height': !!rowHeightValue, 'has-fixed-height': !!resolvedRowHeight },
+  ]}
+  style={style}
 >
   <slot />
 </div>
 
 <style>
   .project-grid {
-    display: grid;
-    grid-template-columns: repeat(var(--project-grid-columns, 2), minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--project-grid-gap, 18px);
-    align-items: start;
+    align-items: stretch;
     width: 100%;
   }
 
   .project-grid > :global(*) {
+    /*
+      Base tipo columnas: mismo ancho por fila, pero en flex la última fila
+      puede crecer y rellenar el espacio sobrante.
+    */
+    flex: 1 1
+      calc(
+        (100% - (var(--project-grid-columns, 2) - 1) * var(--project-grid-gap, 18px)) /
+          var(--project-grid-columns, 2)
+      );
     min-width: 0;
+    min-height: var(--project-grid-item-min-height, 0);
+    max-height: var(--project-grid-item-max-height, none);
+    height: auto;
+    overflow: hidden;
+  }
+
+  /* Altura definida (rowHeight o maxItemHeight): la celda tiene tamaño fijo
+     y el contenido interno debe rellenarla. */
+  .project-grid.has-fixed-height > :global(*) {
+    height: var(--project-grid-row-height, auto);
+    --project-media-height: 100%;
+    --project-media-flex: 1 1 0;
+    --project-media-max-height: 100%;
+    --project-media-element-width: 100%;
+    --project-media-element-height: 100%;
+    --project-media-fit: contain;
+  }
+
+  /*
+    Con rowHeight: los ítems se dimensionan por su contenido (proporción de la imagen)
+    en lugar de forzar columnas iguales. Los anchos crecen más y los altos menos.
+  */
+  .project-grid.has-row-height > :global(*) {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+    --project-media-width: auto;
+    --project-media-element-width: auto;
+    --project-media-element-height: 100%;
+    --project-media-flex: 0 0 auto;
+    --project-media-fit: contain;
+  }
+
+  .project-grid.has-row-height :global(img),
+  .project-grid.has-row-height :global(video) {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
   }
 
   @media (max-width: 960px) {
-    .project-grid {
-      grid-template-columns: repeat(var(--project-grid-columns-tablet, 2), minmax(0, 1fr));
+    .project-grid:not(.has-row-height) > :global(*) {
+      flex-basis: calc(
+        (100% - (var(--project-grid-columns-tablet, 2) - 1) * var(--project-grid-gap, 18px)) /
+          var(--project-grid-columns-tablet, 2)
+      );
     }
   }
 
   @media (max-width: 640px) {
-    .project-grid {
-      grid-template-columns: 1fr;
+    .project-grid > :global(*),
+    .project-grid.has-fixed-height > :global(*),
+    .project-grid.has-row-height > :global(*) {
+      flex-basis: 100%;
+      height: auto;
+      max-height: var(--project-grid-item-max-height, none);
+      --project-media-height: auto;
+      --project-media-flex: 0 0 auto;
+      --project-media-max-height: var(--project-grid-item-max-height, 68vh);
+      --project-media-element-width: 100%;
+      --project-media-element-height: auto;
+    }
+
+    .project-grid.has-row-height > :global(*) {
+      width: 100%;
+      --project-media-width: 100%;
+    }
+
+    .project-grid.has-row-height :global(img),
+    .project-grid.has-row-height :global(video) {
+      width: 100%;
+      height: auto;
     }
   }
 </style>
