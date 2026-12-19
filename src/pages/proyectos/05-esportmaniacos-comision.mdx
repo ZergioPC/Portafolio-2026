@@ -17,6 +17,12 @@ import ProjectGrid from '@/components/project/ProjectGrid.astro';
 import ProjectMedia from '@/components/project/ProjectMedia.astro';
 import ProjectTable from '@/components/project/ProjectTable.astro';
 
+import img_inUse_sumarios from '@/assets/projects/05_esportmaniacos/in_use_sumario.png';
+import img_inUse_miniaturas from '@/assets/projects/05_esportmaniacos/in_use_miniaturas.png';
+import img_inUse_fichajes from '@/assets/projects/05_esportmaniacos/in_use_fichajes.png';
+import img_inUse_fichas from '@/assets/projects/05_esportmaniacos/in_use_fichas.png';
+import img_inUse_predicts from '@/assets/projects/05_esportmaniacos/in_use_predicciones.png';
+
 ## Objetivos del Proyecto
 
 Esportmaniacos es un programa de esports donde se habla del competitivo centrado en europa. Durante estas fechas se aproximaba un evento importante en la escena y querían diferentes gráficos e infografías para presentar durante la escena, por lo que necesitaban la creación de 5 plantillas:
@@ -60,7 +66,7 @@ A partir de esta información se construyen el sumario y las miniaturas. Dando m
 
 (video speed art)
 
-## sumario
+### sumario
 
 
 
@@ -72,4 +78,30 @@ Además de la plantilla, se realiza entrega de un documento con instrucciones so
 
 Finalmente así lucen los diseños ya en uso:
 
-(fotos de los diseños)
+<ProjectGrid columns={3} gap={14} maxItemHeight={300} minItemHeight={200}>
+  <ProjectMedia
+    src={img_inUse_sumarios.src}
+    alt="Dos infografias del Sumario usadas en twiter"
+    caption="Sumarios publicados"
+  />
+  <ProjectMedia
+    src={img_inUse_miniaturas.src}
+    alt="Screenshot de la lista de videos de youtube usando la plantilla"
+    caption="Miniaturas publicadas"
+  />
+  <ProjectMedia
+    src={img_inUse_fichajes.src}
+    alt="Frame de programa con la tabla de fichajes de la LEC"
+    caption="Tabla de equipos utilizada"
+  />
+  <ProjectMedia
+    src={img_inUse_fichas.src}
+    alt="Frames del programa con las fichas tecnicas"
+    caption="Fichas técnicas utilizada"
+  />
+  <ProjectMedia
+    src={img_inUse_predicts.src}
+    alt="Frame de programa con la tabla de prediciones"
+    caption="Tabla de predicciones utilizada"
+  />
+</ProjectGrid>
