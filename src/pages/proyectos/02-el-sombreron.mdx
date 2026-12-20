@@ -10,12 +10,15 @@ imagen: "/images/proyectos/robot-invasion-portada.jpg"
 estado: "Archivado"
 destacado: true
 ---
+import music_data from '@/assets/projects/02_el_sombreron/music.json';
+
 import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
 import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
 import ProjectAutoFadeGallery from '@/components/project/ProjectAutoFadeGallery.astro';
 import ProjectGrid from '@/components/project/ProjectGrid.astro';
 import ProjectMedia from '@/components/project/ProjectMedia.astro';
 import ProjectTable from '@/components/project/ProjectTable.astro';
+import MusicVideoPlayer from '@/components/section_music/MusicVideoPlayer/index.astro'
 
 > Puedes jugar en este [enlace](https://zergiopc.itch.io/la-leyenda-del-sombreron).
 >
@@ -79,7 +82,9 @@ En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes d
 
 (Animaciones de los personajes)
 
-(videos de yt)
+<MusicVideoPlayer 
+  music_data={music_data}
+/>
 
 ## Conclusiones
 
