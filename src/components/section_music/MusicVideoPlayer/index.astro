@@ -1,8 +1,21 @@
 ---
-import music_data from "@/db/music.json"
+interface Song {
+  id: string,
+  titulo: string,
+  type: string,
+  genere: string,
+  release: string
+}
+
+interface Props {
+  music_data: Song[];
+}
+
+const { music_data } = Astro.props;
 const firstSong = music_data[0]
 ---
-<div class="video-player">
+
+<div class="video-player" data-songs={JSON.stringify(music_data)}>
   <div class="yt-frame">
     <div class="yt-loading visible" id="ytLoading">
       <span class="loading-spinner"></span>
@@ -141,6 +154,7 @@ const firstSong = music_data[0]
     max-height: calc(100vh - 180px);
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    overflow: hidden;;
   }
 
   .list::-webkit-scrollbar {

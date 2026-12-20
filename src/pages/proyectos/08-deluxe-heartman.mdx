@@ -10,18 +10,27 @@ imagen: "/images/proyectos/robot-invasion-portada.jpg"
 estado: "Finalizado"
 destacado: false
 ---
+import music_data from '@/assets/projects/08_deluxe_heartman/music.json';
+
 import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
 import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
 import ProjectAutoFadeGallery from '@/components/project/ProjectAutoFadeGallery.astro';
 import ProjectGrid from '@/components/project/ProjectGrid.astro';
 import ProjectMedia from '@/components/project/ProjectMedia.astro';
 import ProjectTable from '@/components/project/ProjectTable.astro';
+import MusicVideoPlayer from '@/components/section_music/MusicVideoPlayer/index.astro'
+
+> Puedes escuchar el Soundtrack completo en este [enlace](https://youtube.com/playlist?list=PLp53mJQa4WoBu4MMx_M6QVoBd7HK5AIFD).
 
 ## Objetivos del Proyecto
 
 Este fue un proyecto colaborativo organizado con personas que conocí en internet, en el cual buscaba tener experiencia y aprender a trabajar en grupo, así como poner a prueba mi capacidad de composición músical, no hubieron requisitos especificos, ellos me daban referencias y yo componía una canción según lo pedido.
 
 ## Desarrollo del Proyecto
+
+<MusicVideoPlayer 
+  music_data={music_data}
+/>
 
 ## Conclusiones
 

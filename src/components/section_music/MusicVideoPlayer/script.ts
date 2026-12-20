@@ -1,7 +1,7 @@
 import type { Song } from "./types.d.ts"
-import musicData from "@/db/music.json"
 
-const songs: Song[] = musicData
+const root = document.querySelector<HTMLElement>(".video-player")
+const songs: Song[] = root?.dataset.songs ? JSON.parse(root.dataset.songs) : []
 let currentId: string | null = null
 
 function auxGetSongDate(date:string): string{
