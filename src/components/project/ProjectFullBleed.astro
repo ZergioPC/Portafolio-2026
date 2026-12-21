@@ -19,7 +19,6 @@ const { background } = Astro.props;
 <style>
   .project-fullbleed {
     width: 100vw;
-    height: 100%;
     /* `.project-content > *` limita los hijos directos al ancho del artículo;
        esta franja debe poder romper ese límite. */
     max-width: none;
@@ -37,9 +36,21 @@ const { background } = Astro.props;
   .project-fullbleed-inner {
     width: 100%;
     max-width: 1440px;
+    min-width: 0;
     margin: 0 auto;
     padding: 0 clamp(16px, 4vw, 44px);
     box-sizing: border-box;
+  }
+
+  /* El slot inyecta contenido con su propio scope: sin border-box, el borde de
+     1px de ProjectMedia se suma al ancho y la imagen se sale del padding. */
+  .project-fullbleed-inner :global(img),
+  .project-fullbleed-inner :global(video),
+  .project-fullbleed-inner :global(iframe),
+  .project-fullbleed-inner :global(.project-media),
+  .project-fullbleed-inner :global(.project-media-frame) {
+    box-sizing: border-box;
+    max-width: 100%;
   }
 
   @media (max-width: 640px) {
