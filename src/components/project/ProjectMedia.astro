@@ -10,9 +10,26 @@ interface Props {
   caption?: string;
   /** Fuerza el renderizado como YouTube aunque la URL no lo parezca. */
   youtube?: boolean;
+  /** Reproduce el vídeo automáticamente al cargar. Los navegadores exigen que esté silenciado. */
+  autoplay?: boolean;
+  /** Reinicia el vídeo cuando llega al final. */
+  loop?: boolean;
+  /** Silencia el vídeo. Se fuerza a `true` cuando hay autoplay para evitar bloqueos. */
+  muted?: boolean;
 }
 
-const { src, alt = '', type, title, poster, caption, youtube } = Astro.props;
+const {
+  src,
+  alt = '',
+  type,
+  title,
+  poster,
+  caption,
+  youtube,
+  autoplay = true,
+  loop = true,
+  muted = true,
+} = Astro.props;
 
 const value = src.trim();
 const extension = value.split('?')[0].split('#')[0].split('.').pop()?.toLowerCase() ?? '';
@@ -45,7 +62,17 @@ function getYouTubeId(input: string): string | null {
 
 const looksLikeYouTube = youtube === true || (youtube !== false && /youtube|youtu\.be/i.test(value));
 const embedId = looksLikeYouTube ? getYouTubeId(value) : null;
-const embedSrc = embedId ? `https://www.youtube-nocookie.com/embed/${embedId}?rel=0` : '';
+const shouldMute = muted || autoplay;
+
+const embedParams = new URLSearchParams({ rel: '0' });
+if (autoplay) embedParams.set('autoplay', '1');
+if (shouldMute) embedParams.set('mute', '1');
+if (loop && embedId) {
+  embedParams.set('loop', '1');
+  embedParams.set('playlist', embedId);
+}
+
+const embedSrc = embedId ? `https://www.youtube-nocookie.com/embed/${embedId}?${embedParams}` : '';
 const mediaSrc = embedId ? '' : resolveAssetUrl(value);
 const posterSrc = resolveAssetUrl(poster);
 ---
@@ -59,6 +86,7 @@ const posterSrc = resolveAssetUrl(poster);
           title={title || alt || 'Video de prueba'}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
           loading="lazy"
         />
       </div>
@@ -68,8 +96,12 @@ const posterSrc = resolveAssetUrl(poster);
         src={mediaSrc}
         poster={posterSrc || undefined}
         controls
-        preload="metadata"
+        autoplay={autoplay}
+        loop={loop}
+        muted={shouldMute}
+        preload={autoplay ? 'auto' : 'metadata'}
         playsinline
+        data-project-autoplay={autoplay ? 'true' : undefined}
       />
     ) : mediaType === 'audio' ? (
       <div class="project-audio">
@@ -321,8 +353,19 @@ const posterSrc = resolveAssetUrl(poster);
     });
   }
 
+  function initProjectMediaAutoplay() {
+    document.querySelectorAll<HTMLVideoElement>('video[data-project-autoplay="true"]').forEach((video) => {
+      // En algunos navegadores (Safari/iOS) el atributo `muted` no se refleja en la propiedad.
+      video.muted = true;
+      // Si el navegador bloquea la reproducción automática, evitamos un rejection sin controlar.
+      void video.play().catch(() => {});
+    });
+  }
+
   initProjectMediaLightbox();
+  initProjectMediaAutoplay();
   document.addEventListener('astro:page-load', initProjectMediaLightbox);
+  document.addEventListener('astro:page-load', initProjectMediaAutoplay);
 </script>
 
 <style is:global>

@@ -17,6 +17,15 @@ import ProjectGrid from '@/components/project/ProjectGrid.astro';
 import ProjectMedia from '@/components/project/ProjectMedia.astro';
 import ProjectTable from '@/components/project/ProjectTable.astro';
 
+import charlie_line from '@/assets/projects/04_peanuts_neon/Charlie_trazo.mp4';
+import charlie_base from '@/assets/projects/04_peanuts_neon/Charlie_base.mp4';
+import charlie_neon from '@/assets/projects/04_peanuts_neon/NEON_Charlie.mp4';
+
+import snoopy_line from '@/assets/projects/04_peanuts_neon/Snoopy_trazo.mp4';
+import snoopy_base from '@/assets/projects/04_peanuts_neon/Snoopy_base.mp4';
+import snoopy_neon from '@/assets/projects/04_peanuts_neon/NEON_Snoopy.mp4';
+
+
 ## Objetivos del proyecto
 
 En la asignatura de Motion Design el profesor nos presentó la oportunidad de crear una pieza audiovisual como entrega final donde demostraramos nuestras habilidades y conocimientos adquiridos tanto en la asignatura como en la carrera, por lo tanto estas fueron las indicaciones:
@@ -28,9 +37,69 @@ En la asignatura de Motion Design el profesor nos presentó la oportunidad de cr
 
 Decidí hacer una escena de baile utilizando a los personajes de Peanuts, y juntarlos con una estética neón, donde snoopy sería el personaje principal junto con 4 personajes más. 
 
-(Animaciones de los personajes)
+<ProjectGrid columns={3} gap={14} maxItemHeight={300} minItemHeight={300}>
+  <ProjectMedia
+    src={charlie_line}
+    alt="Animación de los trazos de Charlie Brown"
+    caption="Charlie Brown, trazados"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={charlie_base}
+    alt="Animación a color de Charlie Brown"
+    caption="Screenshot del prototipo en escritorio"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={charlie_neon}
+    alt="Animación en Neón Charlie Brown"
+    caption="Screenshot del prototipo en escritorio"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={snoopy_line}
+    alt="Animación de los trazos de Snoopy"
+    caption="Screenshot del prototipo en escritorio"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={snoopy_base}
+    alt="Animación a color de Snoopy"
+    caption="Screenshot del prototipo en escritorio"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={snoopy_neon}
+    alt="Animación en Neón de Snoopy"
+    caption="Screenshot del prototipo en escritorio"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+</ProjectGrid>
 
 Quise darle un estilo de animación de pocos frames, y junto con ejercicios de mascaras y canales alfa, logré darles una estética de carteles de Neón con el suficiente detalle para reconocer e identificar los personajes.
+
+<ProjectTiltCard>
+  <ProjectMedia
+    src={"https://www.youtube.com/embed/j-gRzIMh3c4"}
+    alt="Animación resultante"
+    caption="Resultado final"
+    autoplay = {false}
+    loop = {false}
+    muted = {false}
+  />
+</ProjectTiltCard>
 
 > Song: Owl City - When Can I See You Again? (From Wreck it Ralph)
 
@@ -38,7 +107,16 @@ Quise darle un estilo de animación de pocos frames, y junto con ejercicios de m
 
 Por ultimo, decidí crear otro producto en donde utilizando más efectos mostrace todo el proceso detrás de la animación, que en si mismo también funciona como proyecto final.
 
-(video)
+<ProjectFullBleed>
+  <ProjectMedia
+    src={"https://www.youtube.com/embed/muKAstagvDM"}
+    alt="Animación resultante"
+    caption="Resultado final"
+    autoplay = {false}
+    loop = {false}
+    muted = {false}
+  />
+</ProjectFullBleed>
 
 > Song: Max Brhon - AI [NCS Release]
 >
