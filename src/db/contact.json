@@ -3,37 +3,37 @@
     {
       "id": "linkedin",
       "name": "LinkedIn",
-      "label": "linkedin.com/in/tu-usuario",
-      "url": "https://www.linkedin.com/in/tu-usuario"
+      "label": "linkedin.com/in/zergio-palacios",
+      "url": "https://www.linkedin.com/in/zergio-palacios/"
     },
     {
       "id": "whatsapp",
       "name": "WhatsApp",
-      "label": "+57 000 000 0000",
-      "url": "https://wa.me/570000000000"
+      "label": "+57 314 390 73620",
+      "url": "https://wa.me/573143907362"
     },
     {
       "id": "email",
       "name": "Correo",
-      "label": "tucorreo@ejemplo.com",
-      "url": "mailto:tucorreo@ejemplo.com"
+      "label": "est.sergiod.palacios@unimilitar.edu.co",
+      "url": "mailto:est.sergiod.palacios@unimilitar.edu.co"
     }
   ],
   "socials": [
     {
       "id": "github",
       "name": "GitHub",
-      "url": "https://github.com/tu-usuario"
+      "url": "https://github.com/ZergioPC"
     },
     {
       "id": "instagram",
       "name": "Instagram",
-      "url": "https://www.instagram.com/tu-usuario"
+      "url": "https://www.instagram.com/zergiopalacios/"
     },
     {
       "id": "itchio",
       "name": "itch.io",
-      "url": "https://tu-usuario.itch.io"
+      "url": "https://zergiopc.itch.io/"
     },
     {
       "id": "youtube",
