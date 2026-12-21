@@ -1,17 +1,19 @@
 ---
-import projectsData from "@/db/projects.json";
+import { projectHref, resolveAssetUrl } from "@/utils/project";
 
-/**
- * Estructura esperada en src/db/projects.json:
- * [
- *   { "nombre": "Mi proyecto", "foto": "/images/projects/mi-proyecto.jpg" },
- *   { "nombre": "Otro proyecto", "foto": "https://..." }
- * ]
- */
-interface Project {
+interface ProjectData {
+  titulo: string;
+  resumen: string;
+  imagen?: string;
+  fecha?: Date | string;
+  slug?: string;
+  draft?: boolean;
+}
+
+interface CarouselProject {
   nombre: string;
   foto: string;
-  url?: string;
+  url: string;
 }
 
 interface Props {
@@ -22,22 +24,33 @@ interface Props {
 
 const {
   title = "Más proyectos",
-  allProjectsUrl = "#proyects",
+  allProjectsUrl = resolveAssetUrl("/proyectos"),
   allProjectsLabel = "Ver más proyectos",
 } = Astro.props;
 
-const BASE = import.meta.env.BASE_URL.replace(/\/+$/, "");
+// Carga los proyectos redactados en MDX para que los nuevos aparezcan automáticamente.
+const mdxModules = import.meta.glob("/src/pages/proyectos/*.mdx", {
+  eager: true,
+}) as Record<string, { frontmatter?: ProjectData }>;
 
-const resolveAssetUrl = (path: string) => {
-  if (!path) return "";
-  if (/^(https?:)?\/\//.test(path) || path.startsWith("data:") || path.startsWith("#")) return path;
-  return `${BASE}${path.startsWith("/") ? path : `/${path}`}`;
-};
+const dateValue = (value?: Date | string) => (value ? new Date(value).valueOf() : 0);
 
-const projects = (projectsData as Project[]).map((project) => ({
-  ...project,
-  foto: resolveAssetUrl(project.foto),
-  url: project.url ? resolveAssetUrl(project.url) : undefined,
+const entries = Object.entries(mdxModules)
+  .filter(([, mod]) => (import.meta.env.PROD ? !mod.frontmatter?.draft : true))
+  .map(([path, mod]) => {
+    const data = (mod.frontmatter ?? {}) as ProjectData;
+    return {
+      id: data.slug ?? path.split("/").pop()!.replace(/\.mdx$/, ""),
+      data,
+    };
+  });
+
+entries.sort((a, b) => dateValue(b.data.fecha) - dateValue(a.data.fecha));
+
+const projects: CarouselProject[] = entries.map((entry) => ({
+  nombre: entry.data.titulo,
+  foto: resolveAssetUrl(entry.data.imagen),
+  url: projectHref(entry.id),
 }));
 ---
 
@@ -60,12 +73,12 @@ const projects = (projectsData as Project[]).map((project) => ({
 
   <div class="carousel-track" data-projects-track tabindex="0" aria-label="Carrusel de proyectos">
     {projects.map((project) => (
-      <article class="project-card">
+      <a class="project-card" href={project.url}>
         <div class="project-media">
           {project.foto ? (
             <img
               src={project.foto}
-              alt={`Foto del proyecto ${project.nombre}`}
+              alt={`Portada del proyecto ${project.nombre}`}
               loading="lazy"
               draggable="false"
             />
@@ -78,7 +91,7 @@ const projects = (projectsData as Project[]).map((project) => ({
         <div class="project-info">
           <h3 class="project-name">{project.nombre}</h3>
         </div>
-      </article>
+      </a>
     ))}
 
     <a class="project-card project-card--more" href={allProjectsUrl} aria-label={allProjectsLabel}>
@@ -253,6 +266,8 @@ const projects = (projectsData as Project[]).map((project) => ({
     display: flex;
     flex-direction: column;
     min-height: 100%;
+    text-decoration: none;
+    color: inherit;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
 

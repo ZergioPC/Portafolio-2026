@@ -1,7 +1,18 @@
 ---
-import featuredProjects from "@/db/featured_projects.json";
+import { projectHref, resolveAssetUrl } from "@/utils/project";
 
-interface Project {
+interface ProjectData {
+  titulo: string;
+  resumen: string;
+  descripcion?: string;
+  imagen?: string;
+  fecha?: Date | string;
+  slug?: string;
+  destacado?: boolean;
+  draft?: boolean;
+}
+
+interface SlideProject {
   id: string;
   title: string;
   description: string;
@@ -19,23 +30,40 @@ interface Props {
 const {
   title = "Lo que construyo",
   description = "Desarrollo proyectos que mezclan creatividad y tecnología: experiencias web interactivas, herramientas, videojuegos y productos digitales. Cada proyecto es una oportunidad para aprender, experimentar y construir algo que se sienta vivo.",
-  allProjectsUrl = "#",
+  allProjectsUrl = resolveAssetUrl("/proyectos"),
   allProjectsLabel = "Ver más proyectos",
 } = Astro.props;
 
-const BASE = import.meta.env.BASE_URL.replace(/\/+$/, "");
+// Carga los proyectos redactados en MDX para que los nuevos aparezcan automáticamente.
+const mdxModules = import.meta.glob("/src/pages/proyectos/*.mdx", {
+  eager: true,
+}) as Record<string, { frontmatter?: ProjectData }>;
 
-const resolveAssetUrl = (path: string) => {
-  if (!path) return "";
-  if (/^(https?:)?\/\//.test(path) || path.startsWith("data:") || path.startsWith("#")) return path;
-  return `${BASE}${path.startsWith("/") ? path : `/${path}`}`;
-};
+const dateValue = (value?: Date | string) => (value ? new Date(value).valueOf() : 0);
 
-const projects = (featuredProjects as Project[]).map((project) => ({
-  ...project,
-  image: resolveAssetUrl(project.image),
-  url: resolveAssetUrl(project.url),
+const entries = Object.entries(mdxModules)
+  .filter(([, mod]) => (import.meta.env.PROD ? !mod.frontmatter?.draft : true))
+  .map(([path, mod]) => {
+    const data = (mod.frontmatter ?? {}) as ProjectData;
+    return {
+      id: data.slug ?? path.split("/").pop()!.replace(/\.mdx$/, ""),
+      data,
+    };
+  });
+
+entries.sort((a, b) => dateValue(b.data.fecha) - dateValue(a.data.fecha));
+
+const featuredEntries = entries.filter((entry) => entry.data.destacado);
+const visibleEntries = featuredEntries.length > 0 ? featuredEntries : entries;
+
+const projects: SlideProject[] = visibleEntries.map((entry) => ({
+  id: entry.id,
+  title: entry.data.titulo,
+  description: entry.data.resumen ?? entry.data.descripcion ?? "",
+  image: resolveAssetUrl(entry.data.imagen),
+  url: projectHref(entry.id),
 }));
+
 const hasMultiple = projects.length > 1;
 ---
 
