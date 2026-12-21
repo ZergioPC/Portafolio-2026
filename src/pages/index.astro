@@ -49,6 +49,14 @@ interface PostData {
 
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
+const navLinks = [
+  { name: 'Inicio', url: '#inicio' },
+  { name: 'Proyectos', url: '#proyects' },
+  { name: 'Skills', url: '#skills' },
+  { name: 'Sobre mí', url: '#about' },
+  { name: 'Contacto', url: '#contacto' },
+];
+
 // const blogModules = import.meta.glob<BlogModule>('./blog/*.md', { eager: true });
 
 // const sortedPosts: PostData[] = Object.values(blogModules)
@@ -67,7 +75,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 
 <Layout titulo='Sergio Palacios'>
-  <Header />
+  <Header links={navLinks} />
 
   <Hero id="inicio" />
 

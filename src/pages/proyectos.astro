@@ -1,9 +1,18 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import FooterProjects from '@/components/FooterProjects.astro';
 import Division from '@/components/utils/Division.astro';
 import ProjectCard from '@/components/project/ProjectCard.astro';
 import { normalizeTag, projectHref } from '@/utils/project';
 import '@/css/projects.css';
+
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+const navLinks = [
+  { name: 'Inicio', url: BASE + '/' },
+  { name: 'Proyectos', url: '#inicio' },
+];
 
 interface ProjectData {
   titulo: string;
@@ -72,6 +81,7 @@ const tagFilters = [...tagsByKey.entries()]
 ---
 
 <Layout titulo="Proyectos - Sergio Palacios">
+  <Header links={navLinks} />
   <main class="projects-index" id="inicio">
     <header class="projects-hero">
       <p class="project-eyebrow">Portafolio</p>
@@ -123,6 +133,8 @@ const tagFilters = [...tagsByKey.entries()]
       </p>
     </div>
   </main>
+
+  <FooterProjects />
 
   <script>
     const browser = document.getElementById('projects-browser') as HTMLElement | null;

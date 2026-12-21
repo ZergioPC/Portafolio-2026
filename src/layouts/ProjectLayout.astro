@@ -4,7 +4,7 @@ import { getEntry, type CollectionEntry } from 'astro:content';
 import '@/css/styles.css';
 import '@/css/projects.css';
 
-import Footer from '@/components/Footer.astro';
+import FooterProjects from '@/components/FooterProjects.astro';
 import LogoAnim from '@/components/custom/LogoAnim.astro';
 import ArrowHome from '@/components/Icons/ArrowHome.astro';
 import { resolveAssetUrl, tagHref } from '@/utils/project';
@@ -136,7 +136,7 @@ const ogImage = cover
       </nav>
     </main>
 
-    <Footer />
+    <FooterProjects />
   </body>
 </html>
 
