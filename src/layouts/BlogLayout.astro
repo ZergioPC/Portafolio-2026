@@ -9,26 +9,33 @@ interface Frontmater {
 interface Props {
 	title?: string
 	frontmatter?: Frontmater
+	lang?: Lang;
 }
 
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+import { localizeHref } from '@/utils/project';
+import AlternateLinks from '@/components/AlternateLinks.astro';
+import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
 import LogoAnim from "@/components/custom/LogoAnim.astro"
 import Footer from "@/components/Footer.astro"
 import ArrowHome from "@/components/Icons/ArrowHome.astro"
 
 import "@/css/blog.css"
 
-const { title, frontmatter } = Astro.props
+const { title, frontmatter, lang = getLangFromUrl(Astro.url) } = Astro.props
+const t = useTranslations(lang);
 
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const hasPost = frontmatter !== undefined
-const titulo = hasPost ? frontmatter.titulo : title ?? "Blog"
+const titulo = hasPost ? frontmatter.titulo : title ?? t('blog.title')
 const imagen = hasPost ? BASE + frontmatter.imagen : ""
 const fecha = hasPost ? frontmatter.fecha : ""
 const imgCaption = hasPost ? (frontmatter.imgCaption ?? "") : ""
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -42,6 +49,7 @@ const imgCaption = hasPost ? (frontmatter.imgCaption ?? "") : ""
 		<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@300..700&family=Zen+Dots&display=swap" rel="stylesheet">
 
 		<title>{titulo}</title>
+		<AlternateLinks localized={!hasPost} />
 	</head>
 	
 	<body>
@@ -61,10 +69,11 @@ const imgCaption = hasPost ? (frontmatter.imgCaption ?? "") : ""
 
 		<header>
 			<div class="header-left">
-				<a href={BASE + '/'} class="back-link"><ArrowHome color="#fff"/></a>
-				<span class="blog-label">Blog</span>
+				<a href={localizeHref('/', lang)} class="back-link" aria-label={t('nav.backToHome')}><ArrowHome color="#fff"/></a>
+				<span class="blog-label">{t('blog.label')}</span>
 			</div>
 			<div class="header-right">
+				{!hasPost && <LanguageSwitcher lang={lang} variant="compact" />}
 				<LogoAnim size={70}/>
 			</div>
 		</header>
@@ -74,7 +83,7 @@ const imgCaption = hasPost ? (frontmatter.imgCaption ?? "") : ""
 				hasPost && (
 					<>
 						<figure class="blog-image">
-							<img src={imagen} alt={"Imagen del blog " + fecha}>
+							<img src={imagen} alt={`${t('blog.imageAlt')} ${fecha}`}>
 							{imgCaption.length > 0 && <figcaption class="blog-image-advice">{imgCaption}</figcaption>}
 						</figure>
 
@@ -93,6 +102,6 @@ const imgCaption = hasPost ? (frontmatter.imgCaption ?? "") : ""
 			}
 		</main>
 
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>

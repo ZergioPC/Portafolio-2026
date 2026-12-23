@@ -1,14 +1,8 @@
 ---
-import { projectHref, resolveAssetUrl } from "@/utils/project";
-
-interface ProjectData {
-  titulo: string;
-  resumen: string;
-  imagen?: string;
-  fecha?: Date | string;
-  slug?: string;
-  draft?: boolean;
-}
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+import { getProjectsForLocale, projectSlug } from '@/i18n/projects';
+import { localizeHref, projectHref, resolveAssetUrl } from "@/utils/project";
 
 interface CarouselProject {
   nombre: string;
@@ -20,37 +14,24 @@ interface Props {
   title?: string;
   allProjectsUrl?: string;
   allProjectsLabel?: string;
+  lang?: Lang;
 }
 
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
+
 const {
-  title = "Más proyectos",
-  allProjectsUrl = resolveAssetUrl("/proyectos"),
-  allProjectsLabel = "Ver más proyectos",
+  title = t('projects.moreTitle'),
+  allProjectsUrl = localizeHref('/proyectos', lang),
+  allProjectsLabel = t('featured.allProjects'),
 } = Astro.props;
 
-// Carga los proyectos redactados en MDX para que los nuevos aparezcan automáticamente.
-const mdxModules = import.meta.glob("/src/pages/proyectos/*.mdx", {
-  eager: true,
-}) as Record<string, { frontmatter?: ProjectData }>;
-
-const dateValue = (value?: Date | string) => (value ? new Date(value).valueOf() : 0);
-
-const entries = Object.entries(mdxModules)
-  .filter(([, mod]) => (import.meta.env.PROD ? !mod.frontmatter?.draft : true))
-  .map(([path, mod]) => {
-    const data = (mod.frontmatter ?? {}) as ProjectData;
-    return {
-      id: data.slug ?? path.split("/").pop()!.replace(/\.mdx$/, ""),
-      data,
-    };
-  });
-
-entries.sort((a, b) => dateValue(b.data.fecha) - dateValue(a.data.fecha));
+const entries = await getProjectsForLocale(lang);
 
 const projects: CarouselProject[] = entries.map((entry) => ({
   nombre: entry.data.titulo,
   foto: resolveAssetUrl(entry.data.imagen),
-  url: projectHref(entry.id),
+  url: projectHref(projectSlug(entry.id), lang),
 }));
 ---
 
@@ -58,12 +39,12 @@ const projects: CarouselProject[] = entries.map((entry) => ({
   <div class="carousel-header">
     <p class="carousel-title">{title}</p>
     <div class="carousel-nav">
-      <button class="nav-btn" type="button" data-projects-prev aria-label="Proyecto anterior">
+      <button class="nav-btn" type="button" data-projects-prev aria-label={t('projects.prev')}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-      <button class="nav-btn" type="button" data-projects-next aria-label="Proyecto siguiente">
+      <button class="nav-btn" type="button" data-projects-next aria-label={t('projects.next')}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="9 6 15 12 9 18"></polyline>
         </svg>
@@ -71,14 +52,14 @@ const projects: CarouselProject[] = entries.map((entry) => ({
     </div>
   </div>
 
-  <div class="carousel-track" data-projects-track tabindex="0" aria-label="Carrusel de proyectos">
+  <div class="carousel-track" data-projects-track tabindex="0" aria-label={t('projects.carouselLabel')}>
     {projects.map((project) => (
       <a class="project-card" href={project.url}>
         <div class="project-media">
           {project.foto ? (
             <img
               src={project.foto}
-              alt={`Portada del proyecto ${project.nombre}`}
+              alt={`${t('project.coverAlt')} ${project.nombre}`}
               loading="lazy"
               draggable="false"
             />

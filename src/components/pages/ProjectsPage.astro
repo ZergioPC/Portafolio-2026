@@ -4,48 +4,25 @@ import Header from '@/components/Header.astro';
 import FooterProjects from '@/components/FooterProjects.astro';
 import Division from '@/components/utils/Division.astro';
 import ProjectCard from '@/components/project/ProjectCard.astro';
-import { normalizeTag, projectHref } from '@/utils/project';
+import { normalizeTag, projectHref, localizeHref } from '@/utils/project';
+import type { Lang } from '@/i18n';
+import { useTranslations, formatDate, localeToBCP47 } from '@/i18n';
+import { getProjectsForLocale, projectSlug } from '@/i18n/projects';
 import '@/css/projects.css';
 
-const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
-
-const navLinks = [
-  { name: 'Inicio', url: BASE + '/' },
-  { name: 'Proyectos', url: '#inicio' },
-];
-
-interface ProjectData {
-  titulo: string;
-  resumen: string;
-  descripcion?: string;
-  tags?: string[];
-  fecha?: Date | string;
-  imagen?: string;
-  estado?: string;
-  slug?: string;
-  draft?: boolean;
+interface Props {
+  lang: Lang;
 }
 
-// Los MDX viven en `src/pages/proyectos`. Leerlos directamente evita depender
-// de la store de Content Collections, que puede quedar vacía en sesiones de dev.
-const mdxModules = import.meta.glob('/src/pages/proyectos/*.mdx', {
-  eager: true,
-}) as Record<string, { frontmatter?: ProjectData }>;
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 
-const dateValue = (value?: Date | string) => (value ? new Date(value).valueOf() : 0);
+const navLinks = [
+  { name: t('nav.home'), url: localizeHref('/', lang) },
+  { name: t('nav.projects'), url: '#inicio' },
+];
 
-const entries = Object.entries(mdxModules)
-  .filter(([, mod]) => (import.meta.env.PROD ? !mod.frontmatter?.draft : true))
-  .map(([path, mod]) => {
-    const data = mod.frontmatter ?? {};
-    return {
-      id: data.slug ?? path.split('/').pop()!.replace(/\.mdx$/, ''),
-      data,
-    };
-  });
-
-entries.sort((a, b) => dateValue(b.data.fecha) - dateValue(a.data.fecha));
-
+const entries = await getProjectsForLocale(lang);
 const tagsByKey = new Map<string, string>();
 
 const projects = entries.map((entry) => {
@@ -62,34 +39,32 @@ const projects = entries.map((entry) => {
     resumen: entry.data.resumen ?? entry.data.descripcion,
     imagen: entry.data.imagen,
     estado: entry.data.estado,
+    translationStatus: entry.data.translationStatus,
     fecha: entry.data.fecha
-      ? new Intl.DateTimeFormat('es-ES', {
+      ? formatDate(entry.data.fecha, lang, {
           day: 'numeric',
           month: 'short',
           year: 'numeric',
           timeZone: 'UTC',
-        }).format(new Date(entry.data.fecha))
+        })
       : undefined,
-    href: projectHref(entry.id),
+    href: projectHref(projectSlug(entry.id), lang),
     tags,
   };
 });
 
 const tagFilters = [...tagsByKey.entries()]
   .map(([key, label]) => ({ key, label }))
-  .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+  .sort((a, b) => a.label.localeCompare(b.label, localeToBCP47[lang]));
 ---
 
-<Layout titulo="Proyectos - Sergio Palacios">
-  <Header links={navLinks} />
+<Layout titulo={t('projects.pageTitle')} lang={lang}>
+  <Header links={navLinks} lang={lang} />
   <main class="projects-index" id="inicio">
     <header class="projects-hero">
-      <p class="project-eyebrow">Portafolio</p>
-      <h1>Proyectos</h1>
-      <p class="projects-lead">
-        Explora cada proyecto en detalle. Usa las etiquetas para filtrar por tecnología, tipo de
-        contenido o área de trabajo.
-      </p>
+      <p class="project-eyebrow">{t('projects.eyebrow')}</p>
+      <h1>{t('projects.title')}</h1>
+      <p class="projects-lead">{t('projects.lead')}</p>
     </header>
 
     <Division width_val={0} height_val={30} />
@@ -97,18 +72,18 @@ const tagFilters = [...tagsByKey.entries()]
     <div id="projects-browser" class="projects-browser">
       <div class="projects-controls">
         <label class="projects-search">
-          <span class="sr-only">Buscar proyectos</span>
+          <span class="sr-only">{t('projects.searchLabel')}</span>
           <input
             type="search"
             data-project-search
-            placeholder="Buscar por título, resumen o etiqueta…"
+            placeholder={t('projects.searchPlaceholder')}
             autocomplete="off"
           />
         </label>
 
-        <div class="projects-filter-bar" role="group" aria-label="Filtrar por etiqueta">
+        <div class="projects-filter-bar" role="group" aria-label={t('projects.filterLabel')}>
           <button type="button" class="tag-filter is-active" data-tag="" aria-pressed="true">
-            Todos
+            {t('projects.all')}
           </button>
           {
             tagFilters.map((tag) => (
@@ -120,21 +95,26 @@ const tagFilters = [...tagsByKey.entries()]
         </div>
       </div>
 
-      <p class="projects-count" data-projects-count aria-live="polite">
-        {projects.length} de {projects.length} proyectos
+      <p
+        class="projects-count"
+        data-projects-count
+        data-count-template={t('projects.count', { visible: '{visible}', total: '{total}' })}
+        aria-live="polite"
+      >
+        {t('projects.count', { visible: projects.length, total: projects.length })}
       </p>
 
       <div class="projects-grid">
-        {projects.map((project) => <ProjectCard {...project} />)}
+        {projects.map((project) => <ProjectCard {...project} lang={lang} />)}
       </div>
 
       <p class="projects-empty" data-projects-empty hidden>
-        No hay proyectos que coincidan con la búsqueda.
+        {t('projects.empty')}
       </p>
     </div>
   </main>
 
-  <FooterProjects />
+  <FooterProjects lang={lang} />
 
   <script>
     const browser = document.getElementById('projects-browser') as HTMLElement | null;
@@ -169,7 +149,12 @@ const tagFilters = [...tagsByKey.entries()]
           filter.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
 
-        if (count) count.textContent = `${visible} de ${cards.length} proyectos`;
+        if (count) {
+          const template = count.dataset.countTemplate ?? '{visible} de {total} proyectos';
+          count.textContent = template
+            .replace('{visible}', String(visible))
+            .replace('{total}', String(cards.length));
+        }
         if (empty) empty.hidden = visible !== 0;
       };
 

@@ -1,4 +1,10 @@
 ---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
 import Image from "astro/components/Image.astro"
 import IconGithub from "@/components/Icons/IconGithub.astro"
 import IconItchio from "@/components/Icons/IconItchio.astro"
@@ -39,7 +45,7 @@ import ArrowBack from "@/components/Icons/ArrowBack.astro"
       >
         <IconItchio size="40px" color="#fff"/>
       </a>
-      <p>Este es el <strong>primer proyecto</strong> de videojuego que realizo de forma <strong>profesional,</strong> tanto el apartado visual, la música, el diseño de sonido y la programación</p>
+      <p set:html={t('legacy.mainProject1')} />
     </div>
   </CardMainProject>
 
@@ -58,7 +64,7 @@ import ArrowBack from "@/components/Icons/ArrowBack.astro"
       >
         <IconGithub size="40px" color="#fff"/>
       </a>
-      <p>Este proyecto busca la creación de una <strong>Plataforma Comunitaria</strong> mediante la cual se de gestión y promoción al <strong>Imaginatio,</strong> evento organizado por la carrera de <strong>Ingeniería Multimedia</strong> en la <strong>Universidad Militar Nueva Granada.</strong></p>
+      <p set:html={t('legacy.mainProject2')} />
     </div>
   </CardMainProject>
 </div>

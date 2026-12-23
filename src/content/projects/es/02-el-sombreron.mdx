@@ -1,0 +1,253 @@
+---
+titulo: "La Leyenda del Sombrerón"
+slug: "02-el-sombreron"
+resumen: "Encarna a la leyenda y purga las calles de tu pueblito boyacence."
+descripcion: "Videojuego desarrollado por estudiantes de la Universidad Militar Nueva Granada como proyecto de la clase de Aplicaciones 3D"
+tags: ["Unity", "Animation", "Product Manager"]
+fecha: 2026-11-27
+imagen: "/images/proyectos/02_el_sombreron_wallpaper.png"
+estado: "Archivado"
+destacado: true
+---
+import music_data from '@/assets/projects/02_el_sombreron/music.json';
+
+import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
+import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
+import ProjectAutoFadeGallery from '@/components/project/ProjectAutoFadeGallery.astro';
+import ProjectGrid from '@/components/project/ProjectGrid.astro';
+import ProjectMedia from '@/components/project/ProjectMedia.astro';
+import ProjectTable from '@/components/project/ProjectTable.astro';
+import MusicVideoPlayer from '@/components/section_music/MusicVideoPlayer/index.astro'
+
+import doc1 from '@/assets/projects/02_el_sombreron/doc_1.png';
+import doc2 from '@/assets/projects/02_el_sombreron/doc_2.png';
+import doc3 from '@/assets/projects/02_el_sombreron/doc_3.png';
+
+import concept_dash from '@/assets/projects/02_el_sombreron/dash_full.mp4';
+import concept_attack from '@/assets/projects/02_el_sombreron/attack_full.mp4';
+import concept_run from '@/assets/projects/02_el_sombreron/run_full.mp4';
+
+import uml1 from '@/assets/projects/02_el_sombreron/uml_1.png';
+import uml2 from '@/assets/projects/02_el_sombreron/uml_2.png';
+import uml3 from '@/assets/projects/02_el_sombreron/uml_3.png';
+
+import ghproject from '@/assets/projects/02_el_sombreron/github_projects.png';
+import logo_img from '@/assets/projects/02_el_sombreron/logo.png';
+
+import ui_preview from '@/assets/projects/02_el_sombreron/ui_preview.mp4';
+
+import anim_borracho from '@/assets/projects/02_el_sombreron/anim_borracho.mp4';
+import anim_npc_boy from '@/assets/projects/02_el_sombreron/anim_npc_boy.mp4';
+import anim_npcgirl from '@/assets/projects/02_el_sombreron/anim_npcgirl.mp4';
+import anim_peleador from '@/assets/projects/02_el_sombreron/anim_peleador.mp4';
+import anim_perro from '@/assets/projects/02_el_sombreron/anim_perro.mp4';
+import anim_sombreron from '@/assets/projects/02_el_sombreron/anim_sombreron.mp4';
+import anim_tramposo from '@/assets/projects/02_el_sombreron/anim_tramposo.mp4';
+
+> Puedes jugar en este [enlace](https://zergiopc.itch.io/la-leyenda-del-sombreron).
+>
+> Puedes ver el repositorio de GitHub en este [enlace](https://github.com/ZergioPC/UMNG_El_Sombreron).
+
+## Objetivos del proyecto
+
+Para la clase de Aplicaciones 3D en la universidad, el docente realizó un sistema de trabajo en grupo basado en roles, asignandome a mi el liderazgo del grupo. La entrega final consistía en una aplicación web que fomentara la cultura de la región, para ello nos presentó los siguientes requerimientos:
+
+<ProjectTable minItemWidth={240}>
+  <div>
+    **Investigación y Contextualización**
+    * Seleccionar un mito, leyenda, personaje o relato del altiplano cundiboyacense.
+    * Investigar el contexto histórico y cultural de la temática seleccionada.
+    * Analizar referentes visuales, interactivos y tecnológicos.
+
+    **Gestión y Planificación**
+    - Organizar el equipo mediante roles y responsabilidades.
+    - Implementar una metodología ágil con seguimiento e iteraciones semanales.
+  </div>
+  <div>
+    **Definición Estratégica y Diseño**
+    - Definir el público objetivo.
+    - Establecer los objetivos educativos y culturales de la experiencia.
+    - Diseñar una experiencia interactiva en 3D para WebGL.
+    - Garantizar una experiencia comprensible, atractiva y adecuada para el público objetivo.
+
+    **Producción y Desarrollo**
+    - Producir e integrar los modelos, escenarios, elementos narrativos e interacciones 3D.
+    - Desarrollar un demo funcional.
+    - Documentar el proceso de investigación, diseño, producción y desarrollo.
+  </div>
+</ProjectTable>
+
+## Desarrollo del proyecto
+
+#### Primera Parte
+
+Se trabajó siguiendo una metodología de sprint, donde cada semana organizaba una reunión con los demás compañeros del equipo, en donde organizabamos entregas y prioridades. Las primeras semanas fue donde se discutió el producto que queríamos lograr, la estética, las mecánicas y demás elementos de preproducción. Concluyendo esta etapa con un documento de diseño disponible en el siguiente [enlace](https://zergiopc.github.io/UMNG_El_Sombreron/).
+
+<ProjectGrid columns={3} gap={14} maxItemHeight={500} minItemHeight={400}>
+  <ProjectMedia
+    src={uml1.src}
+    alt="Página principal del documento"
+    caption="Página principal"
+  />
+  <ProjectMedia
+    src={uml2.src}
+    alt="Página de personajes del documento"
+    caption="Página de personajes"
+  />
+  <ProjectMedia
+    src={uml3.src}
+    alt="Página de colores del documento"
+    caption="Página de colores"
+  />
+</ProjectGrid>
+
+Además de dirigir y coordinar el trabajo, me dediqué a hacer los **Ciclos de animación** del personaje principal y los diagramas de arquitectura, flujo de juego y casos de uso.
+
+<ProjectGrid columns={3} gap={14} maxItemHeight={200} minItemHeight={200}>
+  <ProjectMedia
+    src={concept_dash}
+    alt="Animación conceptual del dash"
+    caption="Dash"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={concept_attack}
+    alt="Animación conceptual de ataque"
+    caption="Attack"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={concept_run}
+    alt="Animación conceptual de correr"
+    caption="Run"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+</ProjectGrid>
+
+<ProjectGrid columns={3} gap={14} maxItemHeight={300} minItemHeight={300}>
+  <ProjectMedia
+    src={uml1.src}
+    alt="Diagrama de flujo del Game Loop"
+    caption="Game Loop"
+  />
+  <ProjectMedia
+    src={uml2.src}
+    alt="Diagrama de casos de uso del NPC encuentra al Jugador"
+    caption="NPC encuentra al Jugador"
+  />
+  <ProjectMedia
+    src={uml3.src}
+    alt="Diagrama de componentes de la Arquitectura del NPC"
+    caption="Arquitectura del NPC"
+  />
+</ProjectGrid>
+
+Por ultimo, también hice el diseño del logo del videojuego.
+
+<ProjectTiltCard>
+  <ProjectMedia
+    src={logo_img.src}
+    alt="Logo del Videojuego"
+    caption="Logo"
+  />
+</ProjectTiltCard>
+
+#### Segunda Parte
+
+Ya se da inicio a la producción del videojuego, el cual se decide iniciar a gestionar usando el servicio de github projects, desde el que coordine las tareas en forma de issues, los sprints y cuando debe de estar listo cada tarea, manteniendo de igual forma las reuniones semanales para coordinar. Por temas de tiempo se tuvo que reducir y recortar contenido que se presentó en la primera parte, a fin de llegar a la fecha de entrega con un producto de calidad.
+
+<ProjectFullBleed>
+  <ProjectMedia
+    src={ghproject.src}
+    alt="Captura del tablero del proyecto en GitHub Projects"
+    caption="Tablero del Proyecto"
+  />
+</ProjectFullBleed>
+
+> Puedes ver la página de Github Projects en este [enlace](https://github.com/users/ZergioPC/projects/3).
+
+En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes del videojuego, así como la pantalla de inicio del videojuego y la banda sonora.
+
+<ProjectTiltCard>
+  <ProjectMedia
+    src={ui_preview}
+    alt="Previsualización del fondo del menú principal"
+    caption="Fondo del menú principal"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+</ProjectTiltCard>
+
+<ProjectGrid columns={4} gap={14} maxItemHeight={250} minItemHeight={200}>
+  <ProjectMedia
+    src={anim_borracho}
+    alt="Animación final del Borracho"
+    caption="Borracho"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={anim_npc_boy}
+    alt="Animación final del NpcBoy"
+    caption="NpcBoy"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={anim_npcgirl}
+    alt="Animación final del NpcGirl"
+    caption="NpcGirl"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={anim_peleador}
+    alt="Animación final del Peleador"
+    caption="Peleador"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={anim_perro}
+    alt="Animación final del Perro"
+    caption="Perro"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={anim_sombreron}
+    alt="Animación final del Sombrerón"
+    caption="Sombrerón"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={anim_tramposo}
+    alt="Animación final del Tramposo"
+    caption="Tramposo"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+</ProjectGrid>
+
+<MusicVideoPlayer 
+  music_data={music_data}
+/>
+
+## Conclusiones
+
+El proyecto fue entregado cumpliendo con el alcance final establecido, con jugabilidad clara y funcional. Como lider y director del proyecto, me enfrenté a diferentes escenarios de toma de desiciones sobre la dirección del proyecto, a dilemas y discusiones entre los demás miembros donde tuve que organizar el orden y el tipo de trabajo que debía realizar cada uno de los integrantes para evitar conflictos, afrontar incumplimientos y cambios presentados en las entregas por la forma de trabajar de cada compañero, siendo conciente de que esto es un proyecto escolar donde la motivación y la forma de trabajar no son equiparables a un ambiente laboral real, y por ultimo entender de los tiempos de entrega definiendo claramente el alcance del proyecto.

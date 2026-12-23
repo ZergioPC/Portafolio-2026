@@ -1,4 +1,7 @@
 ---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, formatDate } from '@/i18n';
+
 export interface PostData {
   url: string;
   titulo: string;
@@ -8,15 +11,18 @@ export interface PostData {
 
 interface Props {
   posts: PostData[];
+  lang?: Lang;
 }
 
-const { posts } = Astro.props;
+const { posts, lang = getLangFromUrl(Astro.url) } = Astro.props;
 
-const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-
-function formatDate(fecha: string): string {
+function formatPostDate(fecha: string): string {
   const [dia, mes, anio] = fecha.split('/');
-  return `${parseInt(dia)} de ${meses[parseInt(mes) - 1]} de ${anio}`;
+  const day = parseInt(dia, 10);
+  const month = parseInt(mes, 10);
+  const year = parseInt(anio, 10);
+  if (!day || !month || !year) return fecha;
+  return formatDate(new Date(Date.UTC(year, month - 1, day)), lang);
 }
 ---
 
@@ -29,7 +35,7 @@ function formatDate(fecha: string): string {
         </div>
         <div class="card-body">
           <h4>{post.titulo}</h4>
-          <time>{formatDate(post.fecha)}</time>
+          <time>{formatPostDate(post.fecha)}</time>
         </div>
       </a>
     ))

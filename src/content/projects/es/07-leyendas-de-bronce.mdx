@@ -1,0 +1,131 @@
+---
+titulo: "Leyendas de Bronce"
+slug: "07-leyendas-de-bronce"
+resumen: "Programa de League of Legends."
+descripcion: "Programa donde se castean las partidas de elo bajo de League of Legends, con realización, transiciones y repeticiones elaboradas en OBS."
+tags: ["OBS", "Broadcast", "League of Legends", "Caster", "Diseño Gráfico", "Streaming"]
+fecha: 2026-12-18
+imagen: "/images/proyectos/07_leyendas_de_bronce.png"
+estado: "Activo"
+destacado: false
+---
+import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
+import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
+import ProjectAutoFadeGallery from '@/components/project/ProjectAutoFadeGallery.astro';
+import ProjectGrid from '@/components/project/ProjectGrid.astro';
+import ProjectMedia from '@/components/project/ProjectMedia.astro';
+import ProjectTable from '@/components/project/ProjectTable.astro';
+
+import transicionLogo from '@/assets/projects/07_leyendas_de_bronce/Transicion Logo.webm';
+import transicionTitulo from '@/assets/projects/07_leyendas_de_bronce/Transicion Titulo.webm';
+import logoLobby from '@/assets/projects/07_leyendas_de_bronce/LOL_LogoLobby.webm';
+import repeticion from '@/assets/projects/07_leyendas_de_bronce/LOL_Repetición.webm';
+
+> Puedes ver el canal en este [enlace](https://www.youtube.com/@LeyendasdeBronce).
+>
+> «Los más grandes combates del pozo de League of Legends presentadas al mundo entero. Conoce las maravillas de vivir en las ligas más bajas del LOL y las increíbles hazañas de algunas partidas, todo por un poco de LP.»
+
+## Objetivos del Proyecto
+
+Leyendas de Bronce es un programa de casting centrado en las partidas de elo bajo de League of Legends. El objetivo era coger partidas que a simple vista parecen un caos —remontadas imposibles, nexos abiertos, campeones jugados de forma «creativa»— y convertirlas en episodios con ritmo de programa de esports.
+
+El reto no era únicamente narrar la partida, sino construir toda la capa audiovisual que la rodea: transiciones, gráficos de repetición y una identidad reconocible que hiciera que el espectador sintiera que está viendo un programa y no solo una partida cualquiera.
+
+<ProjectTable minItemWidth={260}>
+  <div>
+    **Contenido y narración**
+    * Castear partidas de las ligas más bajas del juego.
+    * Buscar la historia detrás de cada partida: una remontada, un error clave o una hazaña improbable.
+    * Explicar lo que ocurre en la partida mientras se comenta, manteniendo un tono entretenido.
+    * Cubrir varios formatos: vídeos largos, Shorts y directos casteando en vivo.
+  </div>
+  <div>
+    **Realización y diseño**
+    * Preparar las escenas en OBS para alternar entre partida, caster y repeticiones.
+    * Diseñar animaciones de transición para la entrada, el logo y el título del episodio.
+    * Crear un gráfico propio para introducir las repeticiones.
+    * Producir la música y las animaciones por mi cuenta, usando solo el escudo de bronce de Riot Games como elemento externo.
+  </div>
+</ProjectTable>
+
+## Desarrollo del Proyecto
+
+El canal se inició en 2023 y se ha mantenido activo con episodios de partidas comentadas, directos y piezas cortas. En cada vídeo me encargo tanto de la locución como de la realización: selecciono la partida, preparo las escenas en OBS y voy entrando y saliendo de la partida con las transiciones y las repeticiones en los momentos clave.
+
+### Transiciones
+
+Las transiciones son el primer recurso para dar forma al programa. Sirven para abrir el episodio, presentar el título y marcar el regreso después de un corte, de forma que el cambio de escena no interrumpa la narración.
+
+<ProjectGrid columns={2} gap={14} maxItemHeight={300} minItemHeight={300}>
+  <ProjectMedia
+    src={transicionTitulo}
+    alt="Animación de transición con el título del programa"
+    caption="Transición de título"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={transicionLogo}
+    alt="Animación de transición con el logo de Leyendas de Bronce"
+    caption="Transición de logo"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+</ProjectGrid>
+
+### Gráficos en partida
+
+Además de los cambios de escena, preparé dos elementos que aparecen dentro de la propia partida: el logo sobre la sala de juego, que ayuda a identificar el canal antes de entrar en la partida, y el gráfico de repetición, que introduce las jugadas que merecen verse otra vez.
+
+<ProjectGrid columns={2} gap={14} maxItemHeight={300} minItemHeight={300}>
+  <ProjectMedia
+    src={logoLobby}
+    alt="Animación del logo de Leyendas de Bronce sobre el lobby de League of Legends"
+    caption="Logo en el lobby"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+  <ProjectMedia
+    src={repeticion}
+    alt="Animación de gráfico para las repeticiones de Leyendas de Bronce"
+    caption="Gráfico de repetición"
+    autoplay={true}
+    loop={true}
+    muted={true}
+  />
+</ProjectGrid>
+
+Todas estas piezas se exportan en 1280x720 y se cargan en OBS como fuentes de vídeo, para poder lanzarlas manualmente durante el directo o montarlas después en la edición del episodio. El resultado es un programa con una estructura constante —entrada, partida, repetición y cierre— que deja espacio a lo imprevisible del elo bajo.
+
+<ProjectTiltCard label="Opening del canal">
+  <ProjectMedia
+    src={"https://www.youtube.com/watch?v=xIEmv6Wc2Ec"}
+    title="Opening Oficial del Canal || Leyendas de Bronce"
+    caption="Opening oficial del canal"
+    autoplay={false}
+    loop={false}
+    muted={false}
+  />
+</ProjectTiltCard>
+
+Así se ve una de las entregas ya publicadas, con la narración y la realización montadas sobre la partida:
+
+<ProjectFullBleed>
+  <ProjectMedia
+    src={"https://www.youtube.com/watch?v=MwM0SjsTtTo"}
+    title="NEXO ABIERTO y un DARIUS LOCO || Leyendas de Bronce"
+    caption="Episodio publicado: remontada con nexo abierto"
+    autoplay={false}
+    loop={false}
+    muted={false}
+  />
+</ProjectFullBleed>
+
+## Conclusiones
+
+Leyendas de Bronce es un proyecto activo y abierto a seguir creciendo. Me ha permitido trabajar al mismo tiempo como caster y como realizador: narrar una partida es solo una parte del trabajo, y hacer que los cambios entre partida, repeticiones y transiciones se sientan como un programa requiere planificar las escenas y sus tiempos.
+
+También es un proyecto que estoy construyendo con una conciencia clara de los límites: en las descripciones indico que la música, las transiciones y las animaciones están hechas por mí, y que el escudo de bronce pertenece a Riot Games. Mantengo el canal con la idea de mejorar cada entrega y de recibir críticas constructivas que ayuden a profesionalizar tanto el casting como la realización.

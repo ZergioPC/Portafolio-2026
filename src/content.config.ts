@@ -4,12 +4,16 @@ import { z } from 'astro/zod';
 
 const projects = defineCollection({
   loader: glob({
-    base: './src/pages/proyectos',
-    pattern: '*.mdx',
+    base: './src/content/projects',
+    pattern: '**/*.mdx',
+    // El id incluye el idioma (`es/...`, `en/...`) para que no colisionen
+    // las entradas con el mismo `slug` en el frontmatter.
+    generateId: ({ entry }) => entry.replace(/\.mdx$/, ''),
   }),
   schema: z.object({
+    // Derivado de la carpeta (`es/` o `en/`) en `src/i18n/projects.ts`.
+    translationStatus: z.enum(['full', 'partial']).default('full'),
     titulo: z.string().trim().min(1),
-    // Si se define, Astro lo usa como `id` de la entrada y como URL final.
     slug: z
       .string()
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'El slug solo puede usar letras minúsculas, números y guiones.')

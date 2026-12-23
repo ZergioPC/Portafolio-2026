@@ -1,47 +1,49 @@
 ---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section class="section-class about-section">
   <div class="about-layout">
     <!-- Fotos pequeñas alrededor -->
     <figure class="about-photo is-placeholder about-photo--small about-photo--p1">
-      <img src={BASE + '/images/about/foto-1.jpg'} alt="Sergio foto 1" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
-      <span class="photo-placeholder-label">Foto 1</span>
+      <img src={BASE + '/images/about/foto-1.jpg'} alt={t('about.photoAlt.1')} loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">{t('about.photoPlaceholder.1')}</span>
     </figure>
 
     <figure class="about-photo is-placeholder about-photo--small about-photo--p2">
-      <img src={BASE + '/images/about/foto-2.jpg'} alt="Sergio foto 2" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
-      <span class="photo-placeholder-label">Foto 2</span>
+      <img src={BASE + '/images/about/foto-2.jpg'} alt={t('about.photoAlt.2')} loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">{t('about.photoPlaceholder.2')}</span>
     </figure>
 
     <!-- Bloque central: foto principal + texto debajo -->
     <div class="about-center">
       <figure class="about-photo is-placeholder about-photo--main">
-        <img src={BASE + '/images/about/foto-principal.jpg'} alt="Foto de Sergio Palacios" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
-        <span class="photo-placeholder-label">Foto principal</span>
+        <img src={BASE + '/images/about/foto-principal.jpg'} alt={t('about.photoAlt.main')} loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+        <span class="photo-placeholder-label">{t('about.photoPlaceholder.main')}</span>
       </figure>
       <div class="about-text">
-        <p class="about-intro">
-          ¡Hola! Soy <strong>Sergio Palacios</strong>, ingeniero multimedia apasionado por crear experiencias
-          que mezclen tecnología, arte y narrativa.
-        </p>
-        <p>
-          Aquí puedes escribir una descripción más personal sobre ti: tu trayectoria, lo que te inspira,
-          tus intereses y lo que te motiva a crear. Este texto es un placeholder para que lo reemplaces
-          con tu historia.
-        </p>
+        <p class="about-intro" set:html={t('about.intro')} />
+        <p>{t('about.body')}</p>
       </div>
     </div>
 
     <figure class="about-photo is-placeholder about-photo--small about-photo--p3">
-      <img src={BASE + '/images/about/foto-3.jpg'} alt="Sergio foto 3" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
-      <span class="photo-placeholder-label">Foto 3</span>
+      <img src={BASE + '/images/about/foto-3.jpg'} alt={t('about.photoAlt.3')} loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">{t('about.photoPlaceholder.3')}</span>
     </figure>
 
     <figure class="about-photo is-placeholder about-photo--small about-photo--p4">
-      <img src={BASE + '/images/about/foto-4.jpg'} alt="Sergio foto 4" loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
-      <span class="photo-placeholder-label">Foto 4</span>
+      <img src={BASE + '/images/about/foto-4.jpg'} alt={t('about.photoAlt.4')} loading="lazy" onload="this.parentElement.classList.remove('is-placeholder');" onerror="this.style.display='none';" />
+      <span class="photo-placeholder-label">{t('about.photoPlaceholder.4')}</span>
     </figure>
   </div>
 </section>

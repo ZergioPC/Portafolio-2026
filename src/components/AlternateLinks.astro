@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import { defaultLang, languages, getLocalizedPathname, translatePath, type Lang } from '@/i18n';
+import { projectSlug } from '@/i18n/projects';
+
+interface Props {
+  localized?: boolean;
+}
+
+const { localized = true } = Astro.props;
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const bare = getLocalizedPathname(Astro.url, defaultLang);
+const localeCodes = Object.keys(languages) as Lang[];
+
+// Solo publicamos alternancias para rutas que realmente existen en ambos idiomas.
+const entries = await getCollection('projects');
+const slugsByLocale = new Map<Lang, Set<string>>();
+for (const entry of entries) {
+  const locale = entry.id.split('/')[0] as Lang;
+  if (!slugsByLocale.has(locale)) slugsByLocale.set(locale, new Set());
+  slugsByLocale.get(locale)!.add(projectSlug(entry.id));
+}
+
+const sharedProjectSlugs = [...(slugsByLocale.get('es') ?? [])].filter((slug) =>
+  slugsByLocale.get('en')?.has(slug),
+);
+const staticRoutes = new Set(['/', '/proyectos', '/blog']);
+const projectRoute = bare.match(/^\/proyectos\/([^/]+)\/?$/);
+const isLocalized =
+  localized &&
+  (staticRoutes.has(bare) ||
+    (projectRoute !== null && sharedProjectSlugs.includes(projectRoute[1])));
+
+function absolutePath(path: string): string {
+  const url = `${BASE}${path}`;
+  return Astro.site ? new URL(url, Astro.site).href : url;
+}
+
+const alternates = isLocalized
+  ? localeCodes.map((code) => ({
+      code,
+      href: absolutePath(translatePath(bare, code)),
+    }))
+  : [];
+---
+
+{alternates.map((alt) => <link rel="alternate" hreflang={alt.code} href={alt.href} />)}
+{
+  alternates.length > 0 && (
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={absolutePath(translatePath(bare, defaultLang))}
+    />
+  )
+}

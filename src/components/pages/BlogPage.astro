@@ -1,5 +1,7 @@
 ---
 import BlogLayout from '@/layouts/BlogLayout.astro'
+import type { Lang } from '@/i18n';
+import { useTranslations } from '@/i18n';
 import Division from '@/components/utils/Division.astro'
 import BlogPostsContainer from '@/components/section_blog/BlogPostsContainer/index.astro'
 
@@ -21,9 +23,15 @@ interface PostData {
   fecha: string
 }
 
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
-const blogModules = import.meta.glob<BlogModule>('./blog/*.md', { eager: true });
+const blogModules = import.meta.glob<BlogModule>('/src/pages/blog/*.md', { eager: true });
 
 const allPosts: PostData[] = Object.values(blogModules)
   .map((p: BlogModule) => ({
@@ -39,9 +47,9 @@ const allPosts: PostData[] = Object.values(blogModules)
   });
 ---
 
-<BlogLayout title="Blog - Sergio Palacios">
+<BlogLayout title={t('blog.pageTitle')} lang={lang}>
   <Division width_val={0} height_val={30} />
-  <h1 style="text-align: center;">Blog</h1>
+  <h1 style="text-align: center;">{t('blog.title')}</h1>
   <Division width_val={0} height_val={25} />
 
   <section class="section-class">

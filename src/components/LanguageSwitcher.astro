@@ -1,0 +1,98 @@
+---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, languages, getLocalizedPathname } from '@/i18n';
+
+interface Props {
+  lang?: Lang;
+  /** 'inline' for the header nav, 'compact' for project/blog topbars. */
+  variant?: 'inline' | 'compact';
+}
+
+const { lang = getLangFromUrl(Astro.url), variant = 'inline' } = Astro.props;
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+const localeLinks = (Object.keys(languages) as Lang[]).map((code) => ({
+  code,
+  label: code.toUpperCase(),
+  href: BASE + getLocalizedPathname(Astro.url, code) + Astro.url.search + Astro.url.hash,
+  current: code === lang,
+}));
+---
+
+<div class:list={['lang-switcher', `lang-switcher--${variant}`]} data-lang-switcher>
+  {localeLinks.map((locale, index) => (
+    <>
+      {index > 0 && <span class="lang-sep" aria-hidden="true">|</span>}
+      <a
+        href={locale.href}
+        class:list={['lang-link', { 'is-active': locale.current }]}
+        aria-current={locale.current ? 'true' : undefined}
+        hreflang={locale.code}
+        data-lang-link
+      >
+        {locale.label}
+      </a>
+    </>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lang-switcher]').forEach((switcher) => {
+    const suffix = window.location.search + window.location.hash;
+    if (!suffix) return;
+    switcher.querySelectorAll<HTMLAnchorElement>('a[data-lang-link]').forEach((link) => {
+      const url = new URL(link.href);
+      if (!url.search) url.search = window.location.search;
+      if (!url.hash) url.hash = window.location.hash;
+      link.href = url.pathname + url.search + url.hash;
+    });
+  });
+</script>
+
+<style>
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .lang-switcher--inline {
+    margin-left: 0.5rem;
+  }
+
+  .lang-sep {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.85rem;
+  }
+
+  .lang-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-bottom-color 0.3s ease;
+  }
+
+  .lang-link:hover {
+    color: #fff;
+    border-bottom-color: #b3aaff;
+  }
+
+  .lang-link.is-active {
+    color: #fff;
+    border-bottom-color: #b3aaff;
+  }
+
+  @media (max-width: 640px) {
+    .lang-switcher--inline {
+      margin-left: 0;
+      margin-top: 0.5rem;
+    }
+
+    .lang-link {
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -29,6 +29,14 @@ export default defineConfig({
   site: 'https://ZergioPC.github.io',
   base: BASE,
 
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+
   markdown: {
     rehypePlugins: [rehypeBaseImages],
   },

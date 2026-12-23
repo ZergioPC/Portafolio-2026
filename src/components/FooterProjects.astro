@@ -3,22 +3,31 @@ import IconIg from './Icons/IconIg.astro';
 import IconLinkedin from './Icons/IconLinkedin.astro';
 import IconGithub from './Icons/IconGithub.astro';
 import IconEmail from './Icons/IconEmail.astro';
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+import { localizeHref } from '@/utils/project';
 
 interface Props {
   homeHref?: string;
   projectsHref?: string;
+  lang?: Lang;
 }
 
-const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const { homeHref = BASE + '/', projectsHref = BASE + '/proyectos' } = Astro.props;
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
+
+const {
+  homeHref = localizeHref('/', lang),
+  projectsHref = localizeHref('/proyectos', lang),
+} = Astro.props;
 ---
 
 <footer class="site-footer">
   <div class="footer-content">
-    <nav class="footer-nav" aria-label="Navegación del pie de página">
-      <a href={homeHref}>Inicio</a>
+    <nav class="footer-nav" aria-label={t('nav.footerLabel')}>
+      <a href={homeHref}>{t('nav.home')}</a>
       <span class="dot" aria-hidden="true"></span>
-      <a href={projectsHref}>Proyectos</a>
+      <a href={projectsHref}>{t('nav.projects')}</a>
     </nav>
 
     <div class="social-links">
@@ -31,14 +40,14 @@ const { homeHref = BASE + '/', projectsHref = BASE + '/proyectos' } = Astro.prop
       <a href="https://www.instagram.com/zergiopalacios" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
         <IconIg color="rgba(255,255,255,0.8)" />
       </a>
-      <a href="mailto:est.sergiod.palacios@unimilitar.edu.co" class="social-icon" aria-label="Correo electrónico">
+      <a href="mailto:est.sergiod.palacios@unimilitar.edu.co" class="social-icon" aria-label={t('common.email')}>
         <IconEmail color="rgba(255,255,255,0.8)" />
       </a>
     </div>
 
     <div class="bottom-row">
-      <p class="copyright">© {new Date().getFullYear()} Sergio Palacios</p>
-      <a href="#inicio" class="back-to-top" aria-label="Volver arriba">↑</a>
+      <p class="copyright">© {new Date().getFullYear()} {t('footer.copyright')}</p>
+      <a href="#inicio" class="back-to-top" aria-label={t('nav.backToTop')}>↑</a>
     </div>
   </div>
 </footer>
@@ -118,12 +127,12 @@ const { homeHref = BASE + '/', projectsHref = BASE + '/proyectos' } = Astro.prop
     gap: 20px;
     width: 100%;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .copyright {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.4);
   }
 
   .back-to-top {
@@ -135,7 +144,7 @@ const { homeHref = BASE + '/', projectsHref = BASE + '/proyectos' } = Astro.prop
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.6);
     text-decoration: none;
     font-size: 1.1rem;
     transition: background 0.3s, transform 0.3s, border-color 0.3s, color 0.3s;

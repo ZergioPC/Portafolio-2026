@@ -1,14 +1,15 @@
 ﻿---
-import skills from "@/db/skills.json";
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+import { getLocalizedSkills } from '@/i18n/skills';
 
-interface Skill {
-  name: string;
-  emoji: string;
-  tools: string[];
-  specialties: string[];
+interface Props {
+  lang?: Lang;
 }
 
-const items = skills as Skill[];
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
+const items = getLocalizedSkills(lang);
 ---
 
 <div class="skills-grid">
@@ -28,7 +29,7 @@ const items = skills as Skill[];
       <div class="skill-panel">
         <div class="skill-panel-inner">
           <div class="skill-group">
-            <p class="skill-group-label">Programas</p>
+            <p class="skill-group-label">{t('skills.tools')}</p>
             <div class="tags">
               {skill.tools.map((tool) => (
                 <span class="tag tag-tool">{tool}</span>
@@ -36,7 +37,7 @@ const items = skills as Skill[];
             </div>
           </div>
           <div class="skill-group">
-            <p class="skill-group-label">Especialidades</p>
+            <p class="skill-group-label">{t('skills.specialties')}</p>
             <div class="tags">
               {skill.specialties.map((item) => (
                 <span class="tag tag-spec">{item}</span>

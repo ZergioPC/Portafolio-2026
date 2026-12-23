@@ -1,6 +1,10 @@
 ---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+
 interface Props {
   id?: string;
+  lang?: Lang;
 }
 
 import LogoAnim from "@/components/custom/LogoAnim.astro";
@@ -11,7 +15,8 @@ import IconLinkedin from "@/components/Icons/IconLinkedin.astro";
 import IconGithub from "@/components/Icons/IconGithub.astro";
 import IconIg from "@/components/Icons/IconIg.astro";
 
-const { id } = Astro.props
+const { id, lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section id={id}>
@@ -22,12 +27,20 @@ const { id } = Astro.props
       <h1 class="name">Sergio Palacios</h1>
       <div class="role">
       <WordSwitcher 
-        words={["Programador","Músico","Videojuegos","Modelado 3D", "Animación", "Multimedia", "Audiovisuales"]}
+        words={[
+        t('hero.roles.programmer'),
+        t('hero.roles.musician'),
+        t('hero.roles.videogames'),
+        t('hero.roles.3d'),
+        t('hero.roles.animation'),
+        t('hero.roles.multimedia'),
+        t('hero.roles.audiovisual'),
+      ]}
         colors={["#1D9E75", "#7F77DD", "#D85A30"]}
         time={3500}
       />
       </div>
-      <p class="description">Ingeniero multimedia, apasionado por el entretenimiento y contar buenas historias.</p>
+      <p class="description">{t('hero.description')}</p>
       <ul class="social-links">
         <li>
           <a href="https://www.linkedin.com/in/zergio-palacios/" class="social-icon" aria-label="LinkedIn" target="_blank">

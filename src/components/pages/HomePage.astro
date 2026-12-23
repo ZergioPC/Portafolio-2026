@@ -1,0 +1,143 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import type { Lang } from '@/i18n';
+import { useTranslations } from '@/i18n';
+import { localizeHref } from '@/utils/project';
+
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+
+import Hero from '@/components/Hero.astro';
+
+import FeaturedProjects from '@/components/section_dev/FeaturedProjects/index.astro'
+import ProjectsCarousel from '@/components/section_dev/ProjectsCarousel/index.astro'
+
+import BlogPostsContainer from "@/components/section_blog/BlogPostsContainer/index.astro"
+
+import Container from '@/components/Container.astro';
+import Division from '@/components/utils/Division.astro';
+import SkillsSection from '@/components/section_skills/SkillsSection.astro';
+import SeeMore from '@/components/custom/SeeMore.astro';
+import AboutSection from '@/components/AboutSection.astro';
+import ContactSection from '@/components/ContactSection.astro';
+
+interface BlogFrontmatter {
+  titulo: string
+  imagen: string
+  fecha: string
+}
+
+interface BlogModule {
+  url: string
+  frontmatter: BlogFrontmatter
+}
+
+interface PostData {
+  url: string
+  titulo: string
+  imagen: string
+  fecha: string
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const navLinks = [
+  { name: t('nav.home'), url: localizeHref('/', lang) + '#inicio' },
+  { name: t('nav.projects'), url: localizeHref('/', lang) + '#proyects' },
+  { name: t('nav.skills'), url: localizeHref('/', lang) + '#skills' },
+  { name: t('nav.about'), url: localizeHref('/', lang) + '#about' },
+  { name: t('nav.contact'), url: localizeHref('/', lang) + '#contacto' },
+];
+
+// const blogModules = import.meta.glob<BlogModule>('./blog/*.md', { eager: true });
+
+// const sortedPosts: PostData[] = Object.values(blogModules)
+//   .map((p: BlogModule) => ({
+//     url: p.url,
+//     titulo: p.frontmatter.titulo,
+//     imagen: BASE + p.frontmatter.imagen,
+//     fecha: p.frontmatter.fecha,
+//   }))
+//   .sort((a, b) => {
+//     const [aD, aM, aY] = a.fecha.split('/');
+//     const [bD, bM, bY] = b.fecha.split('/');
+//     return new Date(bY, bM - 1, bD) - new Date(aY, aM - 1, aD);
+//   })
+//   .slice(0, 3);
+---
+
+<Layout titulo={t('site.title')} lang={lang}>
+  <Header links={navLinks} lang={lang} />
+
+  <Hero id="inicio" lang={lang} />
+
+  <div id="proyects"></div>
+    
+  <h2 style="text-align: center;">{t('home.featuredProjects')}</h2>
+  <Division width_val={0} height_val={50} />
+
+  <section class="section-class">
+    <FeaturedProjects allProjectsUrl={localizeHref('/proyectos', lang)} lang={lang} />
+  </section>
+  
+  <div id="skills"></div>
+  <Division width_val={0} height_val={100} />
+
+  <h2 style="text-align: center;">{t('home.skills')}</h2>
+  <Division width_val={0} height_val={25} />
+
+  <section class="section-class">
+    <SkillsSection lang={lang} />
+  </section>
+
+  
+  <div id="about"></div>
+  <Division width_val={0} height_val={100} />
+  
+  <h2 style="text-align: center;">{t('home.about')}</h2>
+  <Division width_val={0} height_val={25} />
+  
+  <section class="section-class">
+    <AboutSection lang={lang} />
+  </section>
+
+  <Division width_val={0} height_val={60} />
+
+  <section class="section-class">
+    <ProjectsCarousel lang={lang} />
+  </section>
+  
+  <!--<div id="blog"></div>
+  <Division width_val={0} height_val={100} />
+
+   <section class="section-class">
+    <Container border_radius={20} padding_value={30}>
+      <div class="aux-title-seemore">
+        <h2 style="text-align: center;">{t('blog.title')}</h2>
+        <SeeMore url={localizeHref('/blog', lang)} />
+      </div>
+        
+      <Division width_val={0} height_val={25} />
+      <BlogPostsContainer posts={sortedPosts} lang={lang} />
+    </Container>
+  </section> -->
+
+  <div id="contacto"></div>
+  <Division width_val={0} height_val={100} />
+
+  <h2 style="text-align: center;">{t('home.contact')}</h2>
+  <Division width_val={0} height_val={25} />
+
+  <section class="section-class">
+    <ContactSection lang={lang} />
+  </section>
+
+  <Division width_val={0} height_val={100} />
+
+  <Footer lang={lang} />
+</Layout>

@@ -1,4 +1,7 @@
 ---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+
 interface Song {
   id: string,
   titulo: string,
@@ -9,9 +12,11 @@ interface Song {
 
 interface Props {
   music_data: Song[];
+  lang?: Lang;
 }
 
-const { music_data } = Astro.props;
+const { music_data, lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
 const firstSong = music_data[0]
 ---
 
@@ -19,7 +24,7 @@ const firstSong = music_data[0]
   <div class="yt-frame">
     <div class="yt-loading visible" id="ytLoading">
       <span class="loading-spinner"></span>
-      <p>Cargando video...</p>
+      <p>{t('music.loading')}</p>
     </div>
     <iframe
       id="ytIframe"

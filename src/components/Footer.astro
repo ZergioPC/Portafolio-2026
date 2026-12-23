@@ -5,12 +5,21 @@ import IconItchio from './Icons/IconItchio.astro';
 import IconLinkedin from './Icons/IconLinkedin.astro';
 import IconYt from './Icons/IconYt.astro';
 import IconEmail from './Icons/IconEmail.astro';
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <footer>
   <div class="footer-content">
     <div class="contact-row">
-      <p class="contact-text">¿Quieres contactarme?</p>
+      <p class="contact-text">{t('contact.wantToContact')}</p>
       <div class="social-links">
         <a href="https://www.instagram.com/zergiopalacios" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
           <IconIg color="rgba(255,255,255,0.8)" />
@@ -18,15 +27,15 @@ import IconEmail from './Icons/IconEmail.astro';
         <a href="https://www.linkedin.com/in/zergio-palacios" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
           <IconLinkedin color="rgba(255,255,255,0.8)" />
         </a>
-        <a href="mailto:est.sergiod.palacios@unimilitar.edu.co" class="social-icon" aria-label="Correo electrónico">
+        <a href="mailto:est.sergiod.palacios@unimilitar.edu.co" class="social-icon" aria-label={t('common.email')}>
           <IconEmail color="rgba(255,255,255,0.8)" />
         </a>
       </div>
     </div>
 
     <div class="bottom-row">
-      <p class="copyright">Icons by SVG Repo</p>
-      <a href="#inicio" class="back-to-top" aria-label="Volver arriba">↑</a>
+      <p class="copyright">{t('footer.iconsBy')}</p>
+      <a href="#inicio" class="back-to-top" aria-label={t('nav.backToTop')}>↑</a>
     </div>
   </div>
 </footer>

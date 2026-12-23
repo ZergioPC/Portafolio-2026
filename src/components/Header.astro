@@ -4,32 +4,42 @@ interface Link {
   url: string;
 }
 
+import type { Lang } from '@/i18n';
+
 interface Props {
   links?: Link[];
   id?: string;
+  lang?: Lang;
 }
 
+import IconBurger from './Icons/IconBurger.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+import { localizeHref } from '@/utils/project';
+
+const { links, id, lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
 const defaultLinks: Link[] = [
-  { name: 'Inicio', url: '#inicio' },
-  { name: 'Programación', url: '#programacion' },
-  { name: 'Música', url: '#musica' },
-  { name: 'Animación', url: '#animacion' },
-  { name: 'Blog', url: '#blog' },
+  { name: t('nav.home'), url: localizeHref('/', lang) + '#inicio' },
+  { name: t('nav.programming'), url: localizeHref('/', lang) + '#programacion' },
+  { name: t('nav.music'), url: localizeHref('/', lang) + '#musica' },
+  { name: t('nav.animation'), url: localizeHref('/', lang) + '#animacion' },
+  { name: t('nav.blog'), url: localizeHref('/', lang) + '#blog' },
 ];
 
-const { links = defaultLinks, id } = Astro.props;
-import IconBurger from './Icons/IconBurger.astro';
+const navLinks = links ?? defaultLinks;
 ---
 
 <header id={id}>
   <nav>
-    <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+    <button class="hamburger" aria-label={t('nav.openMenu')} aria-expanded="false">
       <IconBurger color="rgba(255,255,255,0.8)" />
     </button>
     <ul>
-      {links.map((link) => (
+      {navLinks.map((link) => (
         <li><a href={link.url}>{link.name}</a></li>
       ))}
+      <li><LanguageSwitcher lang={lang} /></li>
     </ul>
   </nav>
 </header>
@@ -42,7 +52,7 @@ import IconBurger from './Icons/IconBurger.astro';
   if (hamburger && ul) {
     hamburger.addEventListener('click', () => {
       const isOpen = header.classList.toggle('active');
-      hamburger.setAttribute('aria-expanded', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 
@@ -91,6 +101,7 @@ import IconBurger from './Icons/IconBurger.astro';
     gap: 2rem;
     margin: 0;
     padding: 0;
+    align-items: center;
   }
 
   li a {
@@ -112,6 +123,23 @@ import IconBurger from './Icons/IconBurger.astro';
 
   .hamburger {
     display: none;
+  }
+
+
+  .lang-sep {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.85rem;
+  }
+
+  .lang-link {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding-bottom: 2px;
+  }
+
+  .lang-link.is-active {
+    color: #fff;
+    border-bottom-color: #b3aaff;
   }
 
   @media (max-width: 640px) {
@@ -166,5 +194,6 @@ import IconBurger from './Icons/IconBurger.astro';
     li a {
       font-size: 1.25rem;
     }
+
   }
 </style>

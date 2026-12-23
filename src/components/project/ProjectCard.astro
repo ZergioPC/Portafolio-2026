@@ -1,4 +1,6 @@
 ---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
 import { resolveAssetUrl } from '@/utils/project';
 
 interface ProjectTag {
@@ -14,9 +16,23 @@ interface Props {
   imagen?: string;
   fecha?: string;
   estado?: string;
+  translationStatus?: 'full' | 'partial';
+  lang?: Lang;
 }
 
-const { title, resumen, tags, href, imagen, fecha, estado } = Astro.props;
+const {
+  title,
+  resumen,
+  tags,
+  href,
+  imagen,
+  fecha,
+  estado,
+  translationStatus = 'full',
+  lang = getLangFromUrl(Astro.url),
+} = Astro.props;
+const showSpanishBadge = lang !== 'es' && translationStatus === 'partial';
+const t = useTranslations(lang);
 const cover = resolveAssetUrl(imagen);
 const searchText = [title, resumen, ...tags.flatMap((tag) => [tag.label, tag.key])]
   .join(' ')
@@ -33,7 +49,7 @@ const searchText = [title, resumen, ...tags.flatMap((tag) => [tag.label, tag.key
     <div class="project-card-media">
       {
         cover ? (
-          <img src={cover} alt={`Portada de ${title}`} loading="lazy" decoding="async" />
+          <img src={cover} alt={`${t('project.cardCoverAlt')} ${title}`} loading="lazy" decoding="async" />
         ) : (
           <div class="project-card-placeholder" aria-hidden="true">
             <span>{title}</span>
@@ -52,12 +68,19 @@ const searchText = [title, resumen, ...tags.flatMap((tag) => [tag.label, tag.key
         )
       }
 
-      <h3>{title}</h3>
+      <h3>
+        {title}
+        {showSpanishBadge && (
+          <span class="project-card-lang-badge" title={t('project.translationNotice')}>
+            {t('project.translationBadge')}
+          </span>
+        )}
+      </h3>
       <p>{resumen}</p>
 
       {tags.length > 0 && <div class="project-card-tags">{tags.map((tag) => <span>#{tag.label}</span>)}</div>}
 
-      <span class="project-card-cta">Ver proyecto <span aria-hidden="true">→</span></span>
+      <span class="project-card-cta">{t('project.cardCta')} <span aria-hidden="true">→</span></span>
     </div>
   </a>
 </article>
@@ -163,6 +186,21 @@ const searchText = [title, resumen, ...tags.flatMap((tag) => [tag.label, tag.key
     border-radius: 999px;
     background: rgba(179, 170, 255, 0.1);
     color: #cfc9ff;
+  }
+
+  .project-card-lang-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(179, 170, 255, 0.5);
+    background: rgba(179, 170, 255, 0.2);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    vertical-align: middle;
   }
 
   .project-card-cta {

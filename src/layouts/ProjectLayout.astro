@@ -4,22 +4,30 @@ import { getEntry, type CollectionEntry } from 'astro:content';
 import '@/css/styles.css';
 import '@/css/projects.css';
 
+import AlternateLinks from '@/components/AlternateLinks.astro';
 import FooterProjects from '@/components/FooterProjects.astro';
+import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
 import LogoAnim from '@/components/custom/LogoAnim.astro';
 import ArrowHome from '@/components/Icons/ArrowHome.astro';
-import { resolveAssetUrl, tagHref } from '@/utils/project';
+import { resolveAssetUrl, tagHref, localizeHref } from '@/utils/project';
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations, formatDate } from '@/i18n';
+import { projectEntryId, stripLocaleFromPath } from '@/i18n/projects';
 
 interface Props {
   project?: CollectionEntry<'projects'>;
   slug?: string;
+  lang?: Lang;
 }
 
-// Los MDX dentro de `src/pages` pasan su frontmatter al layout; las páginas
-// generadas por la colección pasan la entrada completa como prop `project`.
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const slugFromUrl = stripLocaleFromPath(Astro.url.pathname).split('/').filter(Boolean).pop();
 const entryId =
   Astro.props.project?.id ??
-  Astro.props.slug ??
-  Astro.url.pathname.split('/').filter(Boolean).pop();
+  (Astro.props.slug ? projectEntryId(Astro.props.slug, lang) : undefined) ??
+  (slugFromUrl ? projectEntryId(slugFromUrl, lang) : undefined);
 
 const project =
   Astro.props.project ?? (entryId ? await getEntry('projects', entryId) : undefined);
@@ -28,20 +36,13 @@ if (!project) {
   throw new Error(`No se encontró la entrada del proyecto "${entryId ?? ''}".`);
 }
 
-const { titulo, resumen, descripcion, tags, imagen, fecha, estado } = project.data;
-
+const { titulo, resumen, descripcion, tags, imagen, fecha, estado, translationStatus } = project.data;
+const isPartialTranslation = lang !== 'es' && translationStatus === 'partial';
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const cover = resolveAssetUrl(imagen);
-const pageTitle = `${titulo} | Sergio Palacios`;
+const pageTitle = `${titulo} | ${t('project.pageTitleSuffix')}`;
 const keywords = tags.join(', ');
-const fechaTexto = fecha
-  ? new Intl.DateTimeFormat('es-ES', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(fecha)
-  : '';
+const fechaTexto = fecha ? formatDate(fecha, lang) : '';
 
 const ogImage = cover
   ? cover.startsWith('http')
@@ -53,7 +54,7 @@ const ogImage = cover
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -70,6 +71,7 @@ const ogImage = cover
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={resumen} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    <AlternateLinks />
   </head>
 
   <body class="project-page">
@@ -77,12 +79,13 @@ const ogImage = cover
 
     <header id="inicio" class="project-topbar">
       <div class="header-left">
-        <a href={BASE + '/'} class="back-link" aria-label="Volver al inicio">
+        <a href={localizeHref('/', lang)} class="back-link" aria-label={t('nav.backToHome')}>
           <ArrowHome color="#fff" />
         </a>
-        <a href={BASE + '/proyectos'} class="projects-crumb">Proyectos</a>
+        <a href={localizeHref('/proyectos', lang)} class="projects-crumb">{t('nav.projects')}</a>
       </div>
       <div class="header-right">
+        <LanguageSwitcher lang={lang} variant="compact" />
         <LogoAnim size={70} />
       </div>
     </header>
@@ -90,7 +93,13 @@ const ogImage = cover
     <main class="project-main">
       <article class="project-article">
         <div class="project-hero">
-          <p class="project-eyebrow">Proyecto</p>
+          {isPartialTranslation && (
+            <p class="project-translation-notice">
+              <span class="project-translation-badge">{t('project.translationBadge')}</span>
+              {t('project.translationNotice')}
+            </p>
+          )}
+          <p class="project-eyebrow">{t('project.eyebrow')}</p>
           <h1 class="project-title">{titulo}</h1>
 
           <div class="project-meta">
@@ -104,9 +113,9 @@ const ogImage = cover
 
           {
             tags.length > 0 && (
-              <div class="project-tags" aria-label="Etiquetas del proyecto">
+              <div class="project-tags" aria-label={t('project.tagsLabel')}>
                 {tags.map((tag) => (
-                  <a class="project-tag" href={tagHref(tag)}>
+                  <a class="project-tag" href={tagHref(tag, lang)}>
                     #{tag}
                   </a>
                 ))}
@@ -120,7 +129,7 @@ const ogImage = cover
         {
           cover && (
             <figure class="project-cover">
-              <img src={cover} alt={`Portada del proyecto ${titulo}`} loading="eager" />
+              <img src={cover} alt={`${t('project.coverAlt')} ${titulo}`} loading="eager" />
             </figure>
           )
         }
@@ -130,9 +139,9 @@ const ogImage = cover
         </div>
       </article>
 
-      <nav class="project-nav" aria-label="Navegación entre proyectos">
-        <a href={BASE + '/proyectos'} class="project-nav-link">← Ver todos los proyectos</a>
-        <a href="#inicio" class="project-nav-link">Volver arriba ↑</a>
+      <nav class="project-nav" aria-label={t('project.navLabel')}>
+        <a href={localizeHref('/proyectos', lang)} class="project-nav-link">{t('project.viewAll')}</a>
+        <a href="#inicio" class="project-nav-link">{t('project.backToTop')}</a>
       </nav>
     </main>
 

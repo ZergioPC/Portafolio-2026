@@ -1,14 +1,18 @@
 ---
-interface Props {
-  url: string
-}
-
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
 import IconPlus from "../Icons/IconPlus.astro";
 
-const { url } = Astro.props
+interface Props {
+  url: string;
+  lang?: Lang;
+}
+
+const { url, lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
 ---
 <a href={url} target="_blank">
-  <span>Ver más</span>
+  <span>{t('common.seeMore')}</span>
   <IconPlus />
 </a>
 

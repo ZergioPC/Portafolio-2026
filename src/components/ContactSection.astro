@@ -1,4 +1,6 @@
 ---
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
 import contactData from "@/db/contact.json";
 import IconLinkedin from "@/components/Icons/IconLinkedin.astro";
 import IconEmail from "@/components/Icons/IconEmail.astro";
@@ -33,6 +35,13 @@ interface SocialItem {
   url: string;
 }
 
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
+
 const { contact, socials } = contactData as {
   contact: ContactItem[];
   socials: SocialItem[];
@@ -45,7 +54,7 @@ function getIcon(id: string) {
 
 <div class="contact-section">
   <div class="contact-block">
-    <h3 class="block-title">Contacto</h3>
+    <h3 class="block-title">{t('contact.title')}</h3>
     <ul class="contact-list">
       {contact.map((item) => {
         const Icon = getIcon(item.id);
@@ -60,7 +69,7 @@ function getIcon(id: string) {
                 )}
               </span>
               <span class="contact-text">
-                <span class="contact-name">{item.name}</span>
+                <span class="contact-name">{item.id === 'email' ? t('contact.emailLabel') : item.name}</span>
                 <span class="contact-label">{item.label}</span>
               </span>
             </a>
@@ -71,7 +80,7 @@ function getIcon(id: string) {
   </div>
 
   <div class="social-block">
-    <h3 class="block-title block-title--center">Redes</h3>
+    <h3 class="block-title block-title--center">{t('contact.socialsTitle')}</h3>
     <ul class="social-list">
       {socials.map((item) => {
         const Icon = getIcon(item.id);

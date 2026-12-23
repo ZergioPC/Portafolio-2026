@@ -1,16 +1,8 @@
 ---
-import { projectHref, resolveAssetUrl } from "@/utils/project";
-
-interface ProjectData {
-  titulo: string;
-  resumen: string;
-  descripcion?: string;
-  imagen?: string;
-  fecha?: Date | string;
-  slug?: string;
-  destacado?: boolean;
-  draft?: boolean;
-}
+import type { Lang } from '@/i18n';
+import { getLangFromUrl, useTranslations } from '@/i18n';
+import { getProjectsForLocale, projectSlug } from '@/i18n/projects';
+import { localizeHref, projectHref, resolveAssetUrl } from "@/utils/project";
 
 interface SlideProject {
   id: string;
@@ -25,51 +17,41 @@ interface Props {
   description?: string;
   allProjectsUrl?: string;
   allProjectsLabel?: string;
+  lang?: Lang;
 }
 
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(lang);
+
 const {
-  title = "Lo que construyo",
-  description = "Desarrollo proyectos que mezclan creatividad y tecnología: experiencias web interactivas, herramientas, videojuegos y productos digitales. Cada proyecto es una oportunidad para aprender, experimentar y construir algo que se sienta vivo.",
-  allProjectsUrl = resolveAssetUrl("/proyectos"),
-  allProjectsLabel = "Ver más proyectos",
+  title = t('featured.title'),
+  description = t('featured.description'),
+  allProjectsUrl = localizeHref('/proyectos', lang),
+  allProjectsLabel = t('featured.allProjects'),
 } = Astro.props;
 
-// Carga los proyectos redactados en MDX para que los nuevos aparezcan automáticamente.
-const mdxModules = import.meta.glob("/src/pages/proyectos/*.mdx", {
-  eager: true,
-}) as Record<string, { frontmatter?: ProjectData }>;
+// Los proyectos viven en la colección por idioma (`src/content/projects/<lang>/*.mdx`).
+const entries = await getProjectsForLocale(lang);
+const visibleEntries = entries.filter((entry) => entry.data.destacado);
+const shownEntries = visibleEntries.length > 0 ? visibleEntries : entries;
 
-const dateValue = (value?: Date | string) => (value ? new Date(value).valueOf() : 0);
-
-const entries = Object.entries(mdxModules)
-  .filter(([, mod]) => (import.meta.env.PROD ? !mod.frontmatter?.draft : true))
-  .map(([path, mod]) => {
-    const data = (mod.frontmatter ?? {}) as ProjectData;
-    return {
-      id: data.slug ?? path.split("/").pop()!.replace(/\.mdx$/, ""),
-      data,
-    };
-  });
-
-entries.sort((a, b) => dateValue(b.data.fecha) - dateValue(a.data.fecha));
-
-const featuredEntries = entries.filter((entry) => entry.data.destacado);
-const visibleEntries = featuredEntries.length > 0 ? featuredEntries : entries;
-
-const projects: SlideProject[] = visibleEntries.map((entry) => ({
-  id: entry.id,
-  title: entry.data.titulo,
-  description: entry.data.resumen ?? entry.data.descripcion ?? "",
-  image: resolveAssetUrl(entry.data.imagen),
-  url: projectHref(entry.id),
-}));
+const projects: SlideProject[] = shownEntries.map((entry) => {
+  const slug = projectSlug(entry.id);
+  return {
+    id: slug,
+    title: entry.data.titulo,
+    description: entry.data.resumen ?? entry.data.descripcion ?? "",
+    image: resolveAssetUrl(entry.data.imagen),
+    url: projectHref(slug, lang),
+  };
+});
 
 const hasMultiple = projects.length > 1;
 ---
 
 <div class="featured-projects">
   <div class="featured-info">
-    <p class="featured-eyebrow">Portafolio</p>
+    <p class="featured-eyebrow">{t('featured.eyebrow')}</p>
     <h3 class="featured-title">{title}</h3>
     <p class="featured-description">{description}</p>
     <a class="btn-primary" href={allProjectsUrl}>
@@ -81,7 +63,7 @@ const hasMultiple = projects.length > 1;
     </a>
   </div>
 
-  <div class="featured-carousel" data-carousel aria-roledescription="carrusel" aria-label="Proyectos destacados">
+  <div class="featured-carousel" data-carousel aria-roledescription={t('featured.carouselRole')} aria-label={t('featured.carouselLabel')}>
     <div class="carousel-viewport">
       {projects.map((project, index) => (
         <article
@@ -94,7 +76,7 @@ const hasMultiple = projects.length > 1;
             {project.image ? (
               <img
                 src={project.image}
-                alt={`Captura del proyecto ${project.title}`}
+                alt={`${t('featured.projectImageAlt')} ${project.title}`}
                 loading={index === 0 ? "eager" : "lazy"}
                 draggable="false"
               />
@@ -115,7 +97,7 @@ const hasMultiple = projects.length > 1;
             <h4 class="slide-title">{project.title}</h4>
             <p class="slide-description">{project.description}</p>
             <a class="btn-secondary" href={project.url} target={project.url.startsWith("http") ? "_blank" : undefined} rel={project.url.startsWith("http") ? "noopener noreferrer" : undefined}>
-              <span>Ver proyecto</span>
+              <span>{t('featured.viewProject')}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17L17 7"></path>
                 <polyline points="7 7 17 7 17 17"></polyline>
@@ -128,26 +110,26 @@ const hasMultiple = projects.length > 1;
 
     {hasMultiple && (
       <div class="carousel-controls">
-        <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Proyecto anterior">
+        <button class="carousel-arrow" type="button" data-carousel-prev aria-label={t('featured.prevSlide')}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
 
-        <div class="carousel-dots" role="tablist" aria-label="Seleccionar proyecto">
+        <div class="carousel-dots" role="tablist" aria-label={t('featured.carouselLabel')}>
           {projects.map((project, index) => (
             <button
               class:list={["carousel-dot", { "is-active": index === 0 }]}
               type="button"
               role="tab"
               data-carousel-dot={index}
-              aria-label={`Ir al proyecto ${index + 1}: ${project.title}`}
+              aria-label={`${t('featured.goToSlide')} ${index + 1}: ${project.title}`}
               aria-selected={index === 0 ? "true" : "false"}
             />
           ))}
         </div>
 
-        <button class="carousel-arrow" type="button" data-carousel-next aria-label="Proyecto siguiente">
+        <button class="carousel-arrow" type="button" data-carousel-next aria-label={t('featured.nextSlide')}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 6 15 12 9 18"></polyline>
           </svg>

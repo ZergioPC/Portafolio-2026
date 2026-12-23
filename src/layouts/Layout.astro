@@ -1,16 +1,21 @@
 ---
+import type { Lang } from '@/i18n';
+
 interface Props {
   titulo: string;
+  lang?: Lang;
 }
 
 import "@/css/styles.css"
+import AlternateLinks from '@/components/AlternateLinks.astro';
+import { getLangFromUrl } from '@/i18n';
 
-const { titulo } = Astro.props
+const { titulo, lang = getLangFromUrl(Astro.url) } = Astro.props
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -24,6 +29,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 		<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@300..700&family=Zen+Dots&display=swap" rel="stylesheet">
 
 		<title>{titulo}</title>
+		<AlternateLinks />
 	</head>
 	<body>
 		<style>

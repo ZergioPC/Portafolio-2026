@@ -1,3 +1,5 @@
+import { defaultLang, translatePath, type Lang } from '@/i18n';
+
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
 /** Resuelve rutas absolutas de `public/` respetando el `base` de GitHub Pages. */
@@ -35,13 +37,18 @@ export function normalizeTag(tag: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+/** Build a locale-aware internal href including the site base. */
+export function localizeHref(path: string, lang: Lang = defaultLang): string {
+  return `${BASE}${translatePath(path, lang)}`;
+}
+
 /** URL de una página individual de proyecto. */
-export function projectHref(id: string): string {
-  return `${BASE}/proyectos/${encodeURIComponent(id)}`;
+export function projectHref(id: string, lang: Lang = defaultLang): string {
+  return `${BASE}${translatePath(`/proyectos/${encodeURIComponent(id)}`, lang)}`;
 }
 
 /** URL del buscador con un tag preseleccionado. */
-export function tagHref(tag: string): string {
+export function tagHref(tag: string, lang: Lang = defaultLang): string {
   const key = normalizeTag(tag);
-  return `${BASE}/proyectos?tag=${encodeURIComponent(key)}`;
+  return `${BASE}${translatePath('/proyectos', lang)}?tag=${encodeURIComponent(key)}`;
 }
