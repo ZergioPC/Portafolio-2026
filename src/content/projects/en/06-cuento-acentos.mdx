@@ -8,9 +8,8 @@ fecha: 2026-11-13
 imagen: "/images/proyectos/06_cuentoacentos.png"
 estado: "Finished"
 destacado: false
-translationStatus: partial
+translationStatus: full
 ---
-
 
 import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
 import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
@@ -31,85 +30,85 @@ import example2 from '@/assets/projects/06_cuentoacentos/ejemplo_2.png'
 import example3 from '@/assets/projects/06_cuentoacentos/ejemplo_3.png'
 import example4 from '@/assets/projects/06_cuentoacentos/ejemplo_4.png'
 
-> Puedes ver la aplicación en este [enlace](https://zergiopc.github.io/UMNG_Cuento_Acentos/).
+> You can view the application at this [**link**](https://zergiopc.github.io/UMNG_Cuento_Acentos/).
 
-## Objetivos del Proyecto
+## Project Goals
 
-En la asignatura de Integración Multimedia, se estableció el desarrollo de un proyecto en equipo que fomentace la cultura dialectica de Colombia, para ello se establecieron los siguientes requerimientos:
+In the **Multimedia Integration** course, we were tasked with developing a team project that promoted the *dialectal culture of Colombia*, with the following requirements:
 
-* Definir el problema, la oportunidad de intervención y el público objetivo del proyecto.
-* Analizar referentes y tendencias de diseño para fundamentar la propuesta multimedia.
-* Prototipar el sistema multimedia mediante wireframes, mockups y un prototipo interactivo navegable.
-* Evaluar la usabilidad del prototipo mediante las heurísticas de Jakob Nielsen y pruebas con usuarios externos.
+* Define the **problem**, the **opportunity for intervention**, and the **target audience** of the project.
+* Analyze **design references and trends** to support the multimedia proposal.
+* Prototype the multimedia system using **wireframes**, **mockups**, and a **navigable interactive prototype**.
+* Evaluate the usability of the prototype using **Jakob Nielsen's heuristics** and *tests with external users*.
 
-## Desarrollo del Proyecto
+## Project Development
 
-En conjunto con mis compañeros, se decidió crear una aplicación donde se escuchasen y comparacen acentos de las diferentes regiones del país, teniendo como referente visual e interactivo la aplicación de **Duolingo.**
+Together with my teammates, we decided to create an app where you could listen to and compare accents from the different regions of the country, using **Duolingo** as our visual and interactive reference.
 
-<ProjectTiltCard label="Arquitectura del sitio">
+<ProjectTiltCard label="Site architecture">
   <ProjectMedia
     src={img_uml_mapa.src}
-    alt="Arquitectura del sitio web"
+    alt="Website architecture"
   />
 </ProjectTiltCard>
 
-Mi rol durante el desarrollo fue de programador, por lo que una vez decidido el publico objetivo y el alcance de la app, comencé a desarrollar los diagramas de flujo.
+My role during development was **programmer**, so once the target audience and scope of the app were decided, I began creating the **flow diagrams**.
 
 <ProjectFullBleed>
   <ProjectMedia
     src={img_uml_userflow.src}
-    alt="Diagrama de flujo de usuario"
+    alt="User flow diagram"
     caption="Userflow."
   />
 </ProjectFullBleed>
 
-Una vez terminado el diagrama, se procede con la creación de la escena principal, el cual consiste en un mapa 3D interactuable, el cual se modela en 3D a partir de archivos SVG.
+Once the diagram was finished, I moved on to creating the main scene, which consists of an **interactive 3D map**, modeled in 3D from `SVG` files.
 
 <ProjectGrid columns={3}>
   <ProjectMedia
     src={mapa3d_1.src}
-    alt="Captura del mapa de colombia modelado en blender"
+    alt="Screenshot of the map of Colombia modeled in Blender"
     caption=""
   />
   <ProjectMedia
     src={mapa3d_3.src}
-    alt="Captura del texturizado de colombia en blender"
+    alt="Screenshot of the texturing of Colombia in Blender"
     caption=""
   />
   <ProjectMedia
     src={mapa3d_2.src}
-    alt="Captura del mapa de UVs de colombia en blender"
+    alt="Screenshot of the UV map of Colombia in Blender"
     caption=""
   />
 </ProjectGrid>
 
-Finalmente, haciendo uso de herramientas como OpenCode, se orquesta la crea la aplicación final.
+Finally, using tools like **OpenCode**, the creation of the final application was orchestrated.
 
 <ProjectGrid columns={4}>
   <ProjectMedia
     src={example1.src}
-    alt="Captura del inicio de la app"
-    caption="Menú de inicio"
+    alt="Screenshot of the app's home screen"
+    caption="Home menu"
   />
   <ProjectMedia
     src={example2.src}
-    alt="Captura del mapa de la app"
-    caption="Mapa interactivo"
+    alt="Screenshot of the app's map"
+    caption="Interactive map"
   />
   <ProjectMedia
     src={example3.src}
-    alt="Captura de la lectura de acentos"
-    caption="Lector y comparador de acentos"
+    alt="Screenshot of the accent reading view"
+    caption="Accent reader and comparator"
   />
   <ProjectMedia
     src={example4.src}
-    alt="Captura del minijuego de trivia"
+    alt="Screenshot of the trivia minigame"
     caption="Trivia"
   />
 </ProjectGrid>
 
-Por ultimo, se implementa una encuesta UMUX para obtener metricas y evaluar el rendimiento de la aplicación.
+Lastly, a **UMUX** survey was implemented to gather metrics and evaluate the app's performance.
 
-## Conclusiones
+## Conclusions
 
-En este proyecto desempeñé un rol fijo, y a partir de este me enfoqué en realizar el mejor trabajo posible. Además, se dió la oportunidad de hacer un estudio y evaluación del resultado mediante una encuesta UMUX, analizando sus resultados y entendiendo que oportunidades de mejora podrían hacerse en una posible futura iteración.
+In this project I held a **fixed role**, and from it I focused on doing the *best work possible*. In addition, I had the opportunity to carry out a **study and evaluation** of the result through a *UMUX* survey, analyzing its results and understanding what improvements could be made in a possible future iteration.

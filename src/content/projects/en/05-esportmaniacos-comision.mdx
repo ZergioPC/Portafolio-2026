@@ -8,9 +8,8 @@ fecha: 2026-10-05
 imagen: "/images/proyectos/05_esportmaniacos_mini.png"
 estado: "Finished"
 destacado: true
-translationStatus: partial
+translationStatus: full
 ---
-
 import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
 import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
 import ProjectAutoFadeGallery from '@/components/project/ProjectAutoFadeGallery.astro';
@@ -31,19 +30,19 @@ import boseto_tablaequipos from '@/assets/projects/05_esportmaniacos/boceto_tabl
 import vid_miniaturas from '@/assets/projects/05_esportmaniacos/miniaturas.mp4';
 import vid_sunario from '@/assets/projects/05_esportmaniacos/sumario.mp4';
 
-## Objetivos del Proyecto
+## Project Goals
 
-Esportmaniacos es un programa de esports donde se habla del competitivo centrado en europa. Durante estas fechas se aproximaba un evento importante en la escena y querían diferentes gráficos e infografías para presentar durante la escena, por lo que necesitaban la creación de 5 plantillas:
+**Esportmaníacos** is an *esports* show covering the competitive scene focused on Europe. Around this time a major event in the scene was approaching, and they wanted different **graphics and infographics** to present during the broadcast, so they needed **5 templates** created:
 
-* Editable para miniaturas del canal de youtube.
-* Editable infografía que presenta los temas a tratar en el programa.
-* Editable tabla con los equipos de la LEC y sus jugadores.
-* Editable ficha tecnica para hablar de los equipos participantes en Worlds.
-* Editable tabla de predicciones para los partidos de Worlds de cada miembro del programa.
+* **Editable** *thumbnails* for the YouTube channel.
+* **Editable** *infographic* presenting the topics to be covered on the show.
+* **Editable** *table* with the **LEC** teams and their players.
+* **Editable** *team sheet* to talk about the teams participating in **Worlds**.
+* **Editable** *predictions table* for the **Worlds** matches from each member of the show.
 
-## Desarrollo del Proyecto
+## Project Development
 
-Primero se estudia el lenguaje visual y branding del programa, entendiendo que su paleta de colores ronda alrededor del azul y el amarillo, y tienen una tipografía similar a IMPACT, de tipo sans-serif de clasificación neogrotesca o industria.
+First, I studied the **visual language** and *branding* of the show, noting that its color palette revolves around **blue** and **yellow**, and that they use a typeface similar to *IMPACT*, a *sans-serif* of **neo-grotesque or industrial** classification.
 
 <ProjectTable minItemWidth={240}>
   <div>
@@ -68,92 +67,92 @@ Primero se estudia el lenguaje visual y branding del programa, entendiendo que s
   </div>
 </ProjectTable>
 
-A partir de esta información se construyen el sumario y las miniaturas. Dando más libertad estética a la ficha tecnica, la tabla de predicciones y la tabla de equipos, al estar relacionados a eventos especiales y no a la marca en si.
+Based on this information, I built the **summary** and the **thumbnails**. I gave more creative freedom to the *team sheet*, the *predictions table*, and the *teams table*, since they are tied to special events rather than the brand itself.
 
-### Bocetos
+### Sketches
 
-Se presentan tres propuestas para cada una de las plantillas.
+**Three proposals** were presented for each of the templates.
 
 <ProjectGrid columns={3} gap={14} maxItemHeight={200} minItemHeight={200}>
   <ProjectMedia
     src={boseto_miniaturas}
-    alt="Speed art de los bocetos de las miniaturas"
-    caption="Bocetos de las Miniaturas"
+    alt="Speed art of the thumbnail sketches"
+    caption="Thumbnail Sketches"
     autoplay={true}
     loop={true}
     muted={true}
   />
   <ProjectMedia
     src={boseto_sumario}
-    alt="Speed art de los bocetos del sumario"
-    caption="Bocetos del Sumario"
+    alt="Speed art of the summary sketches"
+    caption="Summary Sketches"
     autoplay={true}
     loop={true}
     muted={true}
   />
   <ProjectMedia
     src={boseto_tablaequipos}
-    alt="Speed art de los bocetos de las tablas de equipos"
-    caption="Bocetos de las Tablas de Equipos"
+    alt="Speed art of the team tables sketches"
+    caption="Teams Tables Sketches"
     autoplay={true}
     loop={true}
     muted={true}
   />
 </ProjectGrid>
 
-### Diseños
+### Designs
 
-Finalmente se diseña el boceto seleccionado.
+Finally, the **selected sketch** was designed.
 
 <ProjectGrid columns={3} gap={14} maxItemHeight={300} minItemHeight={300}>
   <ProjectMedia
     src={vid_miniaturas}
-    alt="Speed art del diseño de las miniaturas"
-    caption="Diseño de las Miniaturas"
+    alt="Speed art of the thumbnail design"
+    caption="Thumbnail Design"
     autoplay={true}
     loop={true}
     muted={true}
   />
   <ProjectMedia
     src={vid_sunario}
-    alt="Speed art del diseño del sumario"
-    caption="Diseño del Sumario"
+    alt="Speed art of the summary design"
+    caption="Summary Design"
     autoplay={true}
     loop={true}
     muted={true}
   />
 </ProjectGrid>
 
-## Conclusiones
+## Conclusions
 
-Además de la plantilla, se realiza entrega de un documento con instrucciones sobre como utilizar cada plantilla, la función de cada capa/grupo, y que opciones cuentan.
+In addition to the templates, I delivered a **document with instructions** on how to use each template, the purpose of each *layer/group*, and the options available.
 
-Finalmente así lucen los diseños ya en uso:
+Finally, this is how the designs look **in use**:
 
 <ProjectGrid columns={3} gap={14} maxItemHeight={300} minItemHeight={200}>
   <ProjectMedia
     src={img_inUse_sumarios.src}
-    alt="Dos infografias del Sumario usadas en twiter"
-    caption="Sumarios publicados"
+    alt="Two summary infographics used on Twitter"
+    caption="Published summaries"
   />
   <ProjectMedia
     src={img_inUse_miniaturas.src}
-    alt="Screenshot de la lista de videos de youtube usando la plantilla"
-    caption="Miniaturas publicadas"
+    alt="Screenshot of a YouTube video list using the template"
+    caption="Published thumbnails"
   />
   <ProjectMedia
     src={img_inUse_fichajes.src}
-    alt="Frame de programa con la tabla de fichajes de la LEC"
-    caption="Tabla de equipos utilizada"
+    alt="Show frame with the LEC roster table"
+    caption="Teams table in use"
   />
   <ProjectMedia
     src={img_inUse_fichas.src}
-    alt="Frames del programa con las fichas tecnicas"
-    caption="Fichas técnicas utilizada"
+    alt="Show frames with the team sheets"
+    caption="Team sheets in use"
   />
   <ProjectMedia
     src={img_inUse_predicts.src}
-    alt="Frame de programa con la tabla de prediciones"
-    caption="Tabla de predicciones utilizada"
+    alt="Show frame with the predictions table"
+    caption="Predictions table in use"
   />
 </ProjectGrid>

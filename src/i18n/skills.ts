@@ -20,12 +20,10 @@ interface SkillLabels {
 }
 
 // ES labels come from `skills.json`; EN must match the same keys and shape.
-const es = Object.fromEntries(
-  skillKeys.map((key, index) => [
-    key,
-    { name: skills[index].name, specialties: skills[index].specialties },
-  ]),
-) as Record<SkillKey, SkillLabels>;
+const es = skillKeys.reduce((acc, key, index) => {
+  acc[key] = { name: skills[index].name, specialties: skills[index].specialties };
+  return acc;
+}, {} as Record<SkillKey, SkillLabels>);
 
 const en: typeof es = {
   modelado3d: {

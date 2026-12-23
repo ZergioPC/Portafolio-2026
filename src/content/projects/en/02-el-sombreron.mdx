@@ -8,9 +8,8 @@ fecha: 2026-11-27
 imagen: "/images/proyectos/02_el_sombreron_wallpaper.png"
 estado: "Archived"
 destacado: true
-translationStatus: partial
+translationStatus: full
 ---
-
 import music_data from '@/assets/projects/02_el_sombreron/music.json';
 
 import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
@@ -46,69 +45,69 @@ import anim_perro from '@/assets/projects/02_el_sombreron/anim_perro.mp4';
 import anim_sombreron from '@/assets/projects/02_el_sombreron/anim_sombreron.mp4';
 import anim_tramposo from '@/assets/projects/02_el_sombreron/anim_tramposo.mp4';
 
-> Puedes jugar en este [enlace](https://zergiopc.itch.io/la-leyenda-del-sombreron).
+> You can play it at this [**link**](https://zergiopc.itch.io/la-leyenda-del-sombreron).
 >
-> Puedes ver el repositorio de GitHub en este [enlace](https://github.com/ZergioPC/UMNG_El_Sombreron).
+> You can view the GitHub repository at this [**link**](https://github.com/ZergioPC/UMNG_El_Sombreron).
 
-## Objetivos del proyecto
+## Project Goals
 
-Para la clase de Aplicaciones 3D en la universidad, el docente realizó un sistema de trabajo en grupo basado en roles, asignandome a mi el liderazgo del grupo. La entrega final consistía en una aplicación web que fomentara la cultura de la región, para ello nos presentó los siguientes requerimientos:
+For the **3D Applications** class at university, the professor set up a role-based group workflow and assigned me **leadership of the group**. The final deliverable was a web application that promoted the *culture of the region*, and he presented us with the following requirements:
 
 <ProjectTable minItemWidth={240}>
   <div>
-    **Investigación y Contextualización**
-    * Seleccionar un mito, leyenda, personaje o relato del altiplano cundiboyacense.
-    * Investigar el contexto histórico y cultural de la temática seleccionada.
-    * Analizar referentes visuales, interactivos y tecnológicos.
+    **Research and Contextualization**
+    * Select a *myth, legend, character, or tale* from the Cundiboyacense highlands.
+    * Research the **historical and cultural context** of the chosen topic.
+    * Analyze **visual, interactive, and technological references**.
 
-    **Gestión y Planificación**
-    - Organizar el equipo mediante roles y responsabilidades.
-    - Implementar una metodología ágil con seguimiento e iteraciones semanales.
+    **Management and Planning**
+    - Organize the team through **roles and responsibilities**.
+    - Implement an **agile methodology** with tracking and weekly iterations.
   </div>
   <div>
-    **Definición Estratégica y Diseño**
-    - Definir el público objetivo.
-    - Establecer los objetivos educativos y culturales de la experiencia.
-    - Diseñar una experiencia interactiva en 3D para WebGL.
-    - Garantizar una experiencia comprensible, atractiva y adecuada para el público objetivo.
+    **Strategic Definition and Design**
+    - Define the **target audience**.
+    - Establish the **educational and cultural goals** of the experience.
+    - Design an interactive **3D experience for WebGL**.
+    - Ensure an experience that is *understandable, engaging, and appropriate* for the target audience.
 
-    **Producción y Desarrollo**
-    - Producir e integrar los modelos, escenarios, elementos narrativos e interacciones 3D.
-    - Desarrollar un demo funcional.
-    - Documentar el proceso de investigación, diseño, producción y desarrollo.
+    **Production and Development**
+    - Produce and integrate the **models, environments, narrative elements, and 3D interactions**.
+    - Develop a **functional demo**.
+    - Document the process of *research, design, production, and development*.
   </div>
 </ProjectTable>
 
-## Desarrollo del proyecto
+## Project Development
 
-#### Primera Parte
+#### Part One
 
-Se trabajó siguiendo una metodología de sprint, donde cada semana organizaba una reunión con los demás compañeros del equipo, en donde organizabamos entregas y prioridades. Las primeras semanas fue donde se discutió el producto que queríamos lograr, la estética, las mecánicas y demás elementos de preproducción. Concluyendo esta etapa con un documento de diseño disponible en el siguiente [enlace](https://zergiopc.github.io/UMNG_El_Sombreron/).
+We worked following a **sprint** methodology, with a weekly meeting with the rest of the teammates to organize deliverables and priorities. The first weeks were spent discussing the product we wanted to achieve, the art style, the mechanics, and other *pre-production* elements. This stage concluded with a **design document** available at this [**link**](https://zergiopc.github.io/UMNG_El_Sombreron/).
 
 <ProjectGrid columns={3} gap={14} maxItemHeight={500} minItemHeight={400}>
   <ProjectMedia
     src={uml1.src}
-    alt="Página principal del documento"
-    caption="Página principal"
+    alt="Main page of the document"
+    caption="Main page"
   />
   <ProjectMedia
     src={uml2.src}
-    alt="Página de personajes del documento"
-    caption="Página de personajes"
+    alt="Characters page of the document"
+    caption="Characters page"
   />
   <ProjectMedia
     src={uml3.src}
-    alt="Página de colores del documento"
-    caption="Página de colores"
+    alt="Colors page of the document"
+    caption="Colors page"
   />
 </ProjectGrid>
 
-Además de dirigir y coordinar el trabajo, me dediqué a hacer los **Ciclos de animación** del personaje principal y los diagramas de arquitectura, flujo de juego y casos de uso.
+In addition to directing and coordinating the work, I worked on the **animation cycles** of the main character and the diagrams for *architecture, game flow, and use cases*.
 
 <ProjectGrid columns={3} gap={14} maxItemHeight={200} minItemHeight={200}>
   <ProjectMedia
     src={concept_dash}
-    alt="Animación conceptual del dash"
+    alt="Concept animation of the dash"
     caption="Dash"
     autoplay={true}
     loop={true}
@@ -116,7 +115,7 @@ Además de dirigir y coordinar el trabajo, me dediqué a hacer los **Ciclos de a
   />
   <ProjectMedia
     src={concept_attack}
-    alt="Animación conceptual de ataque"
+    alt="Concept animation of the attack"
     caption="Attack"
     autoplay={true}
     loop={true}
@@ -124,7 +123,7 @@ Además de dirigir y coordinar el trabajo, me dediqué a hacer los **Ciclos de a
   />
   <ProjectMedia
     src={concept_run}
-    alt="Animación conceptual de correr"
+    alt="Concept animation of running"
     caption="Run"
     autoplay={true}
     loop={true}
@@ -135,52 +134,52 @@ Además de dirigir y coordinar el trabajo, me dediqué a hacer los **Ciclos de a
 <ProjectGrid columns={3} gap={14} maxItemHeight={300} minItemHeight={300}>
   <ProjectMedia
     src={uml1.src}
-    alt="Diagrama de flujo del Game Loop"
+    alt="Game Loop flow diagram"
     caption="Game Loop"
   />
   <ProjectMedia
     src={uml2.src}
-    alt="Diagrama de casos de uso del NPC encuentra al Jugador"
-    caption="NPC encuentra al Jugador"
+    alt="Use case diagram of the NPC meeting the Player"
+    caption="NPC meets the Player"
   />
   <ProjectMedia
     src={uml3.src}
-    alt="Diagrama de componentes de la Arquitectura del NPC"
-    caption="Arquitectura del NPC"
+    alt="Component diagram of the NPC Architecture"
+    caption="NPC Architecture"
   />
 </ProjectGrid>
 
-Por ultimo, también hice el diseño del logo del videojuego.
+Finally, I also designed the **logo for the video game**.
 
 <ProjectTiltCard>
   <ProjectMedia
     src={logo_img.src}
-    alt="Logo del Videojuego"
+    alt="Video game logo"
     caption="Logo"
   />
 </ProjectTiltCard>
 
-#### Segunda Parte
+#### Part Two
 
-Ya se da inicio a la producción del videojuego, el cual se decide iniciar a gestionar usando el servicio de github projects, desde el que coordine las tareas en forma de issues, los sprints y cuando debe de estar listo cada tarea, manteniendo de igual forma las reuniones semanales para coordinar. Por temas de tiempo se tuvo que reducir y recortar contenido que se presentó en la primera parte, a fin de llegar a la fecha de entrega con un producto de calidad.
+Production of the video game began, and we decided to manage it using **GitHub Projects**, from which I coordinated tasks as *issues*, the *sprints*, and the deadlines for each task, while keeping the weekly meetings to stay aligned. Due to time constraints, we had to **reduce and cut content** from what was presented in the first part, in order to meet the deadline with a quality product.
 
 <ProjectFullBleed>
   <ProjectMedia
     src={ghproject.src}
-    alt="Captura del tablero del proyecto en GitHub Projects"
-    caption="Tablero del Proyecto"
+    alt="Screenshot of the project board in GitHub Projects"
+    caption="Project Board"
   />
 </ProjectFullBleed>
 
-> Puedes ver la página de Github Projects en este [enlace](https://github.com/users/ZergioPC/projects/3).
+> You can view the GitHub Projects page at this [**link**](https://github.com/users/ZergioPC/projects/3).
 
-En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes del videojuego, así como la pantalla de inicio del videojuego y la banda sonora.
+Together, I worked on the **animations** of the different characters in the game, as well as the *start screen* and the **soundtrack**.
 
 <ProjectTiltCard>
   <ProjectMedia
     src={ui_preview}
-    alt="Previsualización del fondo del menú principal"
-    caption="Fondo del menú principal"
+    alt="Preview of the main menu background"
+    caption="Main menu background"
     autoplay={true}
     loop={true}
     muted={true}
@@ -190,15 +189,15 @@ En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes d
 <ProjectGrid columns={4} gap={14} maxItemHeight={250} minItemHeight={200}>
   <ProjectMedia
     src={anim_borracho}
-    alt="Animación final del Borracho"
-    caption="Borracho"
+    alt="Final animation of the Drunkard"
+    caption="Drunkard"
     autoplay={true}
     loop={true}
     muted={true}
   />
   <ProjectMedia
     src={anim_npc_boy}
-    alt="Animación final del NpcBoy"
+    alt="Final animation of NpcBoy"
     caption="NpcBoy"
     autoplay={true}
     loop={true}
@@ -206,7 +205,7 @@ En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes d
   />
   <ProjectMedia
     src={anim_npcgirl}
-    alt="Animación final del NpcGirl"
+    alt="Final animation of NpcGirl"
     caption="NpcGirl"
     autoplay={true}
     loop={true}
@@ -214,23 +213,23 @@ En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes d
   />
   <ProjectMedia
     src={anim_peleador}
-    alt="Animación final del Peleador"
-    caption="Peleador"
+    alt="Final animation of the Fighter"
+    caption="Fighter"
     autoplay={true}
     loop={true}
     muted={true}
   />
   <ProjectMedia
     src={anim_perro}
-    alt="Animación final del Perro"
-    caption="Perro"
+    alt="Final animation of the Dog"
+    caption="Dog"
     autoplay={true}
     loop={true}
     muted={true}
   />
   <ProjectMedia
     src={anim_sombreron}
-    alt="Animación final del Sombrerón"
+    alt="Final animation of the Sombrerón"
     caption="Sombrerón"
     autoplay={true}
     loop={true}
@@ -238,8 +237,8 @@ En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes d
   />
   <ProjectMedia
     src={anim_tramposo}
-    alt="Animación final del Tramposo"
-    caption="Tramposo"
+    alt="Final animation of the Cheater"
+    caption="Cheater"
     autoplay={true}
     loop={true}
     muted={true}
@@ -250,6 +249,6 @@ En conjunto, me dediqué a hacer las animaciónes de los diferentes personajes d
   music_data={music_data}
 />
 
-## Conclusiones
+## Conclusions
 
-El proyecto fue entregado cumpliendo con el alcance final establecido, con jugabilidad clara y funcional. Como lider y director del proyecto, me enfrenté a diferentes escenarios de toma de desiciones sobre la dirección del proyecto, a dilemas y discusiones entre los demás miembros donde tuve que organizar el orden y el tipo de trabajo que debía realizar cada uno de los integrantes para evitar conflictos, afrontar incumplimientos y cambios presentados en las entregas por la forma de trabajar de cada compañero, siendo conciente de que esto es un proyecto escolar donde la motivación y la forma de trabajar no son equiparables a un ambiente laboral real, y por ultimo entender de los tiempos de entrega definiendo claramente el alcance del proyecto.
+The project was delivered meeting the **final scope established**, with *clear and functional* gameplay. As **leader and director** of the project, I faced different decision-making scenarios about the direction of the project, dilemmas and discussions among the other members where I had to organize the order and type of work each teammate needed to do to avoid conflicts, deal with missed deadlines and changes in deliverables caused by each person's way of working, being aware that this is a *school project* where motivation and work habits are not comparable to a real work environment, and finally understanding delivery timelines by clearly defining the **project scope**.

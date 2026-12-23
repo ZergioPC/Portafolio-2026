@@ -8,9 +8,8 @@ fecha: 2026-12-18
 imagen: "/images/proyectos/01_horario_maker_wallpaper.png"
 estado: "Active"
 destacado: true
-translationStatus: partial
+translationStatus: full
 ---
-
 
 import ProjectFullBleed from '@/components/project/ProjectFullBleed.astro';
 import ProjectTiltCard from '@/components/project/ProjectTiltCard.astro';
@@ -30,48 +29,48 @@ import tema_vaporwave from '@/assets/projects/01_horario_maker/03_tema_vaporwave
 
 import logo_history from '@/assets/projects/01_horario_maker/04_logo_history.png';
 
-> Puedes ver el proyecto en este [enlace](https://zergiopc.github.io/Horario-Maker/).
+> You can view the project at this [**link**](https://zergiopc.github.io/Horario-Maker/).
 >
-> Puedes ver el repositorio de GitHub en este [enlace](https://github.com/ZergioPC/Horario-Maker).
+> You can view the GitHub repository at this [**link**](https://github.com/ZergioPC/Horario-Maker).
 
-## Objetivos del Proyecto
+## Project Goals
 
-Se busca crear un aplicativo para organizar un horario para matricular, disponible tanto en escritorio como en dispositivos moviles, sin necesidad de backend, ligero y personalizable. Para ello se definen los siguientes requerimientos:
+The aim is to build an app for **organizing a class schedule for enrollment**, available on both *desktop* and *mobile devices*, **with no backend**, lightweight and customizable. To achieve this, the following requirements were defined:
 
-* Crear un sistema de horario donde se valide sí dos materias están superpuestas.
-* Capacidad de agregar materias con sus grupos y horas a la semana.
-* Una materia puede verse dos veces en la misma semana.
-* Capacidad de tener multiples horarios activos para que el usuario pueda comparar.
-* Diseños personalizados para diferentes tipos de usuario.
-* Guardar y recordar la información del usuario
-* Poder exportar y compartir el horario resultante
+* Create a schedule system that validates whether **two courses overlap**.
+* Ability to add courses with their **groups** and **hours per week**.
+* A course can appear **twice in the same week**.
+* Ability to have **multiple active schedules** so the user can compare them.
+* **Custom themes** for different types of users.
+* **Save and remember** the user's information
+* Be able to **export and share** the resulting schedule
 
-## Desarrollo del Proyecto
+## Project Development
 
-Se comienza diseñando el esquema y el sistema principal de la aplicación así como su diseño responsive, sin considerar el apartado visual y priorizando primero la experiencia de uso de la app.
+I started by designing the schema and the core system of the app, along with its **responsive design**, setting aside the visual styling for later and prioritizing the app's *user experience* first.
 
 <ProjectGrid columns={2} gap={14} maxItemHeight={200} minItemHeight={200}>
   <ProjectMedia
     src={maqueta_pc.src}
-    alt="Screenshot del prototipo en versión escritorio"
-    caption="Screenshot del prototipo en escritorio"
+    alt="Screenshot of the desktop prototype"
+    caption="Desktop prototype"
   />
   <ProjectMedia
     src={maqueta_mobile.src}
-    alt="Screenshot del prototipo en versión mobil"
-    caption="Screenshot del prototipo en mobil"
+    alt="Screenshot of the mobile prototype"
+    caption="Mobile prototype"
   />
 </ProjectGrid>
 
-Una vez la estructura de la app funcionaba correctamente y era cómoda de utilizar, se procede a buscar una identidad visual, para ello realicé una pequeña investigación entre que estilos visuales son los más optimos para este tipo de aplicaciones, donde puede llenarse de texto la pantalla y necesita buena distinción visual, pero al mismo tiempo que esta sea llamativa.
+Once the app's structure worked properly and felt comfortable to use, I moved on to finding a **visual identity**. To do so, I did some research into which visual styles work best for this kind of application, where the screen can fill up with text and needs **clear visual distinction**, while still being *eye-catching*.
 
-Finalmente me decidí por una estética de Neobrutalismo, con tonos contrastados, un valor de linea fuerte y un sombreado opaco para resaltar elementos. Sin embargo, también se agregaron otros estilos visuales, ya que el objetivo principal es que todos los usuarios puedan sentirse comodos utilizando la aplicación, por lo tanto los temas que finalmente se encuentran en la aplicación son:
+In the end, I chose a **Neobrutalism** aesthetic, with *high-contrast tones*, a *strong line weight* and *opaque shadows* to make elements stand out. However, I also added other visual styles, since the main goal is for every user to feel comfortable using the app, so the themes finally available in the application are:
 
-* Neobrutalismo Día
-* Neobrutalismo Noche
-* Minimalismo
-* Nocturno
-* Vaporwave
+* **Neobrutalism Day**
+* **Neobrutalism Night**
+* **Minimalism**
+* **Night Mode**
+* **Vaporwave**
 
 <ProjectAutoFadeGallery
   images={[
@@ -82,29 +81,29 @@ Finalmente me decidí por una estética de Neobrutalismo, con tonos contrastados
     tema_vaporwave.src
   ]}
   alts={[
-    'Primera captura de referencia',
-    'Segunda captura de referencia',
-    'Tercera captura de referencia',
+    'First reference screenshot',
+    'Second reference screenshot',
+    'Third reference screenshot',
   ]}
   interval={2000}
-  label="Galería automática de imágenes"
+  label="Automatic image gallery"
   fit="contain"
 />
 
-Por ultimo, quise agregar un poco de branding a la aplicación, por lo que diseñé un logotipo sencillo, este fue construido a partir de la letra H de horario, siguiendo un grid base cuadriculado 8x8 junto con otro grid de lineas inclinadas en 22.5 grados ¿Por qué esa angulación? Para que sus intersecciones coincidieran con las lineas de la cuadricula.
+Lastly, I wanted to add a bit of *branding* to the app, so I designed a **simple logo**, built from the letter **H** of *horario* (schedule), following a base **8x8** grid together with another grid of diagonal lines at **22.5 degrees**. *Why that angle?* So that its intersections would line up with the grid lines.
 
-Sinceramente al ser un proyecto personal, busqué reflejar la emoción que me genera el tener que matricular materias usando un excel, que es cómo lo hacia antes de crear esta aplicación. Y como ultimo detalle, al ser una aplicación que se construye por "bloques", pensé que sería un buen detalle que una de las cejas fuera un bloque.
+Honestly, since this is a personal project, I wanted to capture the feeling I got from having to enroll in courses using an *Excel* sheet, which is how I did it before building this app. And as a final touch, since the app is built out of *"blocks"*, I thought it would be a nice detail for one of the eyebrows to be a **block**.
 
 <ProjectFullBleed>
   <ProjectMedia
     src={logo_history.src}
-    alt="Construcción del logotipo de HorarioMaker"
-    caption="Construcción del logotipo de HorarioMaker"
+    alt="Construction of the HorarioMaker logo"
+    caption="Construction of the HorarioMaker logo"
   />
 </ProjectFullBleed>
 
-## Conclusiones
+## Conclusions
 
-Aún siendo un proyecto más personal, me gusta que esté lo más pulido y completo posible. Si bién podría agregar más funcionalidades, siento que el alcance del proyecto en su estado actual es suficiente.
+Even though it is a more personal project, I like that it is as **polished and complete** as possible. While I could add more features, I feel the scope of the project in its current state is *enough*.
 
-Además, como ultimo detalle, agregué instrucciones para quienes quieran utilizar IA para extraer los datos de las materias que debe matricular e importarlos con facilidad a la app en un archivo json.
+In addition, as a final detail, I added instructions for anyone who wants to use **AI** to extract the course data they need to enroll in and import it easily into the app as a `JSON` file.
